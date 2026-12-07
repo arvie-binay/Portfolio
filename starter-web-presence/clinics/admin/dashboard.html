@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>King's Wellness Clinic — Admin Dashboard</title>
-  <link rel="stylesheet" href="dashboard.css">
+  <title>King's BizOps Solutions</title>
+<link rel="icon" type="image/png" href="../../../image/Logo.png">
 </head>
 <style>
-      * {
+     * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -15,8 +15,8 @@
 }
 
 body {
-    background: #f6f4f1;
-    color: #292421;
+    background: #f4f8fc;
+    color: #0f2942;
 }
 
 /* =========================
@@ -34,7 +34,7 @@ body {
 
 .sidebar {
     width: 250px;
-    background: #2c211c;
+    background: #0f3d6e;
     color: white;
 
     position: fixed;
@@ -53,7 +53,7 @@ body {
     overflow-x: hidden;
 
     scrollbar-width: thin;
-    scrollbar-color: #5a453d transparent;
+    scrollbar-color: #27629e transparent;
 }
 
 /* =========================================================
@@ -64,7 +64,7 @@ body {
     width: 75px;
 }
 
-/* Hide CaféHub and Management System text when collapsed */
+/* Hide brand text when collapsed */
 .sidebar.collapsed .logo > div:not(.logo-icon) {
     display: none;
 }
@@ -79,7 +79,7 @@ body {
     gap: 0;
 }
 
-/* Keep coffee icon visible */
+/* Keep logo icon visible */
 .sidebar.collapsed .logo-icon {
     display: flex;
     width: 42px;
@@ -131,12 +131,12 @@ body {
 }
 
 .sidebar::-webkit-scrollbar-thumb {
-    background-color: #5a453d;
+    background-color: #27629e;
     border-radius: 10px;
 }
 
 .sidebar::-webkit-scrollbar-thumb:hover {
-    background-color: #7c5f54;
+    background-color: #367bc2;
 }
 
 .logo {
@@ -144,13 +144,13 @@ body {
     align-items: center;
     gap: 12px;
     padding: 10px 12px 25px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .logo-icon {
     width: 42px;
     height: 42px;
-    background: #c48a5a;
+    background: #0284c7;
     border-radius: 12px;
 
     display: flex;
@@ -158,6 +158,7 @@ body {
     justify-content: center;
 
     font-size: 22px;
+    color: #ffffff;
 }
 
 .logo h2 {
@@ -167,13 +168,13 @@ body {
 .logo span {
     display: block;
     font-size: 11px;
-    color: #cdbeb5;
+    color: #cfe2f5;
     margin-top: 2px;
 }
 
 .menu-title {
     font-size: 11px;
-    color: #9d8d83;
+    color: #9bb8d3;
     margin: 25px 12px 10px;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -188,7 +189,7 @@ body {
 }
 
 .sidebar-menu a {
-    color: #d8ccc5;
+    color: #dbeafe;
     text-decoration: none;
 
     display: flex;
@@ -205,7 +206,7 @@ body {
 
 .sidebar-menu a:hover,
 .sidebar-menu a.active {
-    background: #4a362c;
+    background: #1565c0;
     color: white;
 }
 
@@ -239,7 +240,7 @@ body {
 .topbar {
     height: 70px;
     background: white;
-    border-bottom: 1px solid #e9e3df;
+    border-bottom: 1px solid #d6e4f0;
 
     display: flex;
     align-items: center;
@@ -283,15 +284,16 @@ body {
     font-size: 23px;
     cursor: pointer;
 
-    color: #292421;
+    color: #0f2942;
 }
 
 .page-title h1 {
     font-size: 22px;
+    color: #0f3d6e;
 }
 
 .page-title p {
-    color: #8b817b;
+    color: #7890a6;
     font-size: 13px;
     margin-top: 3px;
 }
@@ -316,7 +318,7 @@ body {
     width: 17px;
     height: 17px;
 
-    background: #d9534f;
+    background: #0284c7;
     color: white;
 
     border-radius: 50%;
@@ -340,7 +342,7 @@ body {
 
     border-radius: 50%;
 
-    background: #c48a5a;
+    background: #1565c0;
     color: white;
 
     display: flex;
@@ -353,10 +355,11 @@ body {
 .user-info strong {
     display: block;
     font-size: 13px;
+    color: #0f2942;
 }
 
 .user-info small {
-    color: #8b817b;
+    color: #7890a6;
     font-size: 11px;
 }
 
@@ -384,11 +387,11 @@ body {
 }
 
 .user-profile-btn:hover {
-    background: #f6f1ed;
+    background: #eaf2fa;
 }
 
 .dropdown-arrow {
-    color: #8b817b;
+    color: #7890a6;
     font-size: 14px;
     margin-left: 3px;
     transition: 0.2s;
@@ -404,9 +407,9 @@ body {
 
     background: white;
 
-    border: 1px solid #eee7e2;
+    border: 1px solid #d6e4f0;
     border-radius: 13px;
-    box-shadow: 0 10px 30px rgba(44, 33, 28, 0.12);
+    box-shadow: 0 10px 30px rgba(15, 61, 110, 0.14);
 
     padding: 10px;
 
@@ -445,7 +448,7 @@ body {
 
     border-radius: 50%;
 
-    background: #c48a5a;
+    background: #1565c0;
     color: white;
 
     display: flex;
@@ -459,19 +462,19 @@ body {
 .dropdown-header strong {
     display: block;
     font-size: 13px;
-    color: #332b27;
+    color: #0f2942;
 }
 
 .dropdown-header small {
     display: block;
-    color: #8b817b;
+    color: #7890a6;
     font-size: 11px;
     margin-top: 3px;
 }
 
 .dropdown-divider {
     height: 1px;
-    background: #eee7e2;
+    background: #d6e4f0;
     margin: 7px 0;
 }
 
@@ -486,7 +489,7 @@ body {
     border-radius: 9px;
 
     text-decoration: none;
-    color: #403631;
+    color: #0f2942;
 
     background: transparent;
     border: none;
@@ -497,7 +500,7 @@ body {
 }
 
 .dropdown-item:hover {
-    background: #f8f2ed;
+    background: #f4f8fc;
 }
 
 .dropdown-item > span {
@@ -505,7 +508,8 @@ body {
     height: 32px;
 
     border-radius: 8px;
-    background: #f4e9df;
+    background: #e3f2fd;
+    color: #1565c0;
 
     display: flex;
     align-items: center;
@@ -518,12 +522,12 @@ body {
 .dropdown-item strong {
     display: block;
     font-size: 12px;
-    color: #403631;
+    color: #0f2942;
 }
 
 .dropdown-item small {
     display: block;
-    color: #91857d;
+    color: #7890a6;
     font-size: 10px;
     margin-top: 2px;
 }
@@ -534,6 +538,7 @@ body {
 
 .logout-item:hover > span {
     background: #f9dddd;
+    color: #c94c4c;
 }
 
 .logout-item:hover strong {
@@ -555,10 +560,11 @@ body {
 
 .welcome h2 {
     font-size: 25px;
+    color: #0f3d6e;
 }
 
 .welcome p {
-    color: #81766f;
+    color: #4a657d;
     margin-top: 5px;
 }
 
@@ -573,7 +579,7 @@ body {
     background: white;
     border-radius: 14px;
     padding: 20px;
-    border: 1px solid #eee7e2;
+    border: 1px solid #d6e4f0;
 
     display: flex;
     justify-content: space-between;
@@ -581,7 +587,7 @@ body {
 }
 
 .stat-card h4 {
-    color: #8b817b;
+    color: #7890a6;
     font-size: 13px;
     font-weight: 500;
 }
@@ -589,6 +595,7 @@ body {
 .stat-card h2 {
     margin-top: 8px;
     font-size: 25px;
+    color: #0f2942;
 }
 
 .stat-change {
@@ -597,7 +604,7 @@ body {
 }
 
 .positive {
-    color: #3c8c58;
+    color: #0284c7;
 }
 
 .negative {
@@ -616,10 +623,10 @@ body {
     font-size: 20px;
 }
 
-.brown { background: #f4e9df; }
-.green { background: #e5f2e8; }
-.orange { background: #fff0dc; }
-.blue { background: #e7eef8; }
+.brown { background: #e3f2fd; color: #1565c0; }
+.green { background: #e0f7fa; color: #006064; }
+.orange { background: #e1f5fe; color: #0284c7; }
+.blue { background: #e8eaf6; color: #0f3d6e; }
 
 .dashboard-grid {
     display: grid;
@@ -630,7 +637,7 @@ body {
 
 .card {
     background: white;
-    border: 1px solid #eee7e2;
+    border: 1px solid #d6e4f0;
     border-radius: 14px;
     padding: 20px;
 }
@@ -644,12 +651,14 @@ body {
 
 .card-header h3 {
     font-size: 17px;
+    color: #0f3d6e;
 }
 
 .card-header a {
-    color: #a66b3f;
+    color: #1565c0;
     text-decoration: none;
     font-size: 12px;
+    font-weight: 600;
 }
 
 .chart {
@@ -674,17 +683,17 @@ body {
 .bar {
     width: 100%;
     max-width: 42px;
-    background: #c48a5a;
+    background: #1565c0;
     border-radius: 7px 7px 0 0;
     transition: 0.3s;
 }
 
 .bar:hover {
-    background: #a66b3f;
+    background: #0f3d6e;
 }
 
 .bar-label {
-    color: #8b817b;
+    color: #7890a6;
     font-size: 11px;
 }
 
@@ -703,7 +712,8 @@ body {
     width: 45px;
     height: 45px;
     border-radius: 10px;
-    background: #f1e5dc;
+    background: #e3f2fd;
+    color: #1565c0;
 
     display: flex;
     align-items: center;
@@ -719,16 +729,18 @@ body {
 .product-info strong {
     display: block;
     font-size: 13px;
+    color: #0f2942;
 }
 
 .product-info small {
-    color: #8b817b;
+    color: #7890a6;
     font-size: 11px;
 }
 
 .product-price {
     font-size: 13px;
     font-weight: bold;
+    color: #1565c0;
 }
 
 .table-card {
@@ -743,15 +755,16 @@ body {
 .orders-table th {
     text-align: left;
     font-size: 11px;
-    color: #8b817b;
+    color: #7890a6;
     padding: 12px;
-    background: #faf8f6;
+    background: #f4f8fc;
 }
 
 .orders-table td {
     padding: 14px 12px;
-    border-bottom: 1px solid #f0ebe7;
+    border-bottom: 1px solid #e6eff7;
     font-size: 13px;
+    color: #0f2942;
 }
 
 .orders-table tr:last-child td {
@@ -765,9 +778,9 @@ body {
     font-weight: 600;
 }
 
-.completed { background: #e4f3e8; color: #398052; }
-.pending { background: #fff1d9; color: #a86b16; }
-.preparing { background: #e8eef8; color: #466a9f; }
+.completed { background: #e0f7fa; color: #006064; }
+.pending { background: #e8eaf6; color: #0f3d6e; }
+.preparing { background: #e1f5fe; color: #0284c7; }
 
 .bottom-grid {
     display: grid;
@@ -780,7 +793,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 12px 0;
-    border-bottom: 1px solid #eee7e2;
+    border-bottom: 1px solid #e6eff7;
 }
 
 .inventory-item:last-child {
@@ -792,8 +805,8 @@ body {
     font-weight: bold;
 }
 
-.low-stock { color: #d05b45; }
-.good-stock { color: #438453; }
+.low-stock { color: #c94c4c; }
+.good-stock { color: #0284c7; }
 
 .quick-actions {
     display: grid;
@@ -803,16 +816,17 @@ body {
 
 .quick-action {
     padding: 15px;
-    border: 1px solid #eee5df;
+    border: 1px solid #d6e4f0;
     border-radius: 10px;
     text-decoration: none;
-    color: #403631;
+    color: #0f2942;
     text-align: center;
     transition: 0.2s;
 }
 
 .quick-action:hover {
-    background: #f8f2ed;
+    background: #eaf2fa;
+    border-color: #1565c0;
     transform: translateY(-2px);
 }
 
@@ -833,7 +847,7 @@ body {
 .logout-modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(44, 33, 28, 0.55);
+    background: rgba(9, 30, 54, 0.55);
 
     display: none;
     align-items: center;
@@ -851,10 +865,11 @@ body {
     width: 100%;
     max-width: 400px;
     background: white;
+    border: 1px solid #d6e4f0;
     border-radius: 16px;
     padding: 30px;
     text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 20px 50px rgba(9, 30, 54, 0.2);
 
     animation: logoutModalAnimation 0.2s ease;
 }
@@ -874,7 +889,8 @@ body {
     width: 60px;
     height: 60px;
     margin: 0 auto 15px;
-    background: #fff0ed;
+    background: #e3f2fd;
+    color: #1565c0;
     border-radius: 50%;
 
     display: flex;
@@ -886,12 +902,12 @@ body {
 
 .logout-modal h2 {
     font-size: 20px;
-    color: #332b27;
+    color: #0f3d6e;
     margin-bottom: 8px;
 }
 
 .logout-modal p {
-    color: #8b817b;
+    color: #4a657d;
     font-size: 13px;
     line-height: 1.6;
     margin-bottom: 25px;
@@ -905,9 +921,9 @@ body {
 .logout-cancel {
     flex: 1;
     padding: 11px;
-    border: 1px solid #e2d9d3;
+    border: 1px solid #d6e4f0;
     background: white;
-    color: #665c56;
+    color: #4a657d;
     border-radius: 99px;
     font-size: 12px;
     font-weight: 600;
@@ -916,7 +932,7 @@ body {
 }
 
 .logout-cancel:hover {
-    background: #f7f3f0;
+    background: #f4f8fc;
 }
 
 .logout-confirm {
@@ -1496,7 +1512,7 @@ body {
     });
 
     confirmLogoutBtn.addEventListener('click', () => {
-      window.location.href = 'login.php';
+      window.location.href = 'admin/login.php';
     });
   </script>
 </body>
