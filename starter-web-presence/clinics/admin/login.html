@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>King's Wellness Clinic — Portal Sign In</title>
+  <title>King's BizOps Solutions</title>
+  <link rel="icon" type="image/png" href="../../../image/Logo.png">
   <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
@@ -81,7 +82,7 @@
           <div class="admin-badge">
             <span class="admin-icon">&#129658;</span>
           </div>
-          <span class="login-label">STAFF &amp; ADMIN ACCESS</span>
+          <span class="login-label">ADMIN ACCESS</span>
           <h2>Welcome back</h2>
           <p>Enter your clinic credentials to continue to the dashboard.</p>
         </div>
@@ -90,7 +91,7 @@
           <div class="login-message" id="loginMessage" role="alert"></div>
 
           <div class="form-group">
-            <label for="emailInput">Email or Staff ID</label>
+            <label for="emailInput">Email</label>
             <div class="input-wrapper">
               <span class="input-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -168,8 +169,8 @@
         <div class="demo-info">
           <div class="demo-icon">i</div>
           <div>
-            <strong>Demo Clinic Credentials</strong>
-            <p>Account: <b>admin@kingsclinic.ph</b> &bull; Password: <b>Clinic@2026</b></p>
+            <strong>Demo Login</strong>
+            <p>Account: <b>admin@kingsclinic.ph</b>   <br> Password: <b>Clinic@2026</b></p>
           </div>
         </div>
       </div>
@@ -182,7 +183,7 @@
       <button type="button" class="modal-close" id="closeForgotModal" aria-label="Close modal">&times;</button>
       <div class="modal-icon">&#128273;</div>
       <h3>Reset Portal Access</h3>
-      <p>Contact the clinic system administrator or IT desk to reset your staff or administrator password securely.</p>
+      <p>Contact the clinic system administrator or IT desk to reset your administrator password securely.</p>
       <button type="button" class="modal-button" id="confirmForgotModal">Got It</button>
     </div>
   </div>
@@ -225,7 +226,7 @@
       let valid = true;
 
       if (!emailVal) {
-        emailError.textContent = 'Please enter your email or staff ID.';
+        emailError.textContent = 'Please enter your email.';
         emailInput.classList.add('input-error');
         valid = false;
       }
