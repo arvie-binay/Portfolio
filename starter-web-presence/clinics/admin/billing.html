@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>King's BizOps Solutions</title>
+<link rel="icon" type="image/png" href="../../../image/Logo.png">
+  <link rel="stylesheet" href="css/billing.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+        <div class="logo-icon">&#129489;&#8205;&#9877;&#65039;</div>
+        <div>
+          <h2>King's Clinic</h2>
+          <span>Calapan Branch</span>
+        </div>
+      </div>
+
+      <div class="menu-title">Main Menu</div>
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html"><span class="icon">&#128202;</span><span class="menu-text">Dashboard</span></a></li>
+        <li><a href="appointments.html"><span class="icon">&#128197;</span><span class="menu-text">Appointments</span></a></li>
+        <li><a href="patient.html"><span class="icon">&#129658;</span><span class="menu-text">Patient Queue</span></a></li>
+        <li><a href="doctor.html"><span class="icon">&#128104;&#8205;&#9877;&#65039;</span><span class="menu-text">Doctors On Duty</span></a></li>
+        <li><a href="medicalrecords.html"><span class="icon">&#128203;</span><span class="menu-text">Medical Records</span></a></li>
+      </ul>
+
+      <div class="menu-title">Operations</div>
+      <ul class="sidebar-menu">
+        <li><a href="stock.html"><span class="icon">&#128138;</span><span class="menu-text">Pharmacy &amp; Stock</span></a></li>
+        <li><a href="billing.html" class="active"><span class="icon">&#128179;</span><span class="menu-text">Billing &amp; HMO</span></a></li>
+        <li><a href="clinicreports.html"><span class="icon">&#128200;</span><span class="menu-text">Clinic Reports</span></a></li>
+        <li><a href="settings.html"><span class="icon">&#9881;</span><span class="menu-text">Settings</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main" id="mainContent">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggleBtn" type="button" aria-label="Toggle Sidebar">&#9776;</button>
+          <div class="page-title">
+            <h1>Billing &amp; HMO</h1>
+            <p>Patient invoices, LOA verification &amp; HMO claims &bull; Calapan City Branch</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="notification" id="notifBtn" title="Pending HMO Approvals">
+            &#128276;
+            <span class="notification-badge" id="hmoPendingBadge">2</span>
+          </div>
+
+          <div class="user-dropdown">
+            <button class="user-profile-btn" id="profileBtn" type="button">
+              <div class="user">
+                <div class="user-avatar">KA</div>
+                <div class="user-info">
+                  <strong>King Arvie Binay</strong>
+                  <small>Clinic Administrator</small>
+                </div>
+              </div>
+              <span class="dropdown-arrow">&#9662;</span>
+            </button>
+
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar">KA</div>
+                <div>
+                  <strong>King Arvie Binay</strong>
+                  <small>admin@kingsclinic.ph</small>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="#profile" class="dropdown-item">
+                <span>&#128100;</span>
+                <div>
+                  <strong>My Profile</strong>
+                  <small>Account &amp; role details</small>
+                </div>
+              </a>
+              <a href="#settings" class="dropdown-item">
+                <span>&#9881;</span>
+                <div>
+                  <strong>Clinic Preferences</strong>
+                  <small>Hours, HMO &amp; queue rules</small>
+                </div>
+              </a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item logout-item" id="openLogoutModal" type="button">
+                <span>&#128682;</span>
+                <div>
+                  <strong>Sign Out</strong>
+                  <small>End current clinic session</small>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <main class="content">
+        <div class="welcome">
+          <h2>Billing &amp; HMO Claims</h2>
+          <p>Verify patient HMO Letters of Authorization (LOA), settle out-of-pocket fees, and track insurer claims.</p>
+        </div>
+
+        <!-- SUMMARY STATS -->
+        <section class="stats">
+          <div class="stat-card">
+            <div>
+              <h4>Total Billed Today</h4>
+              <h2>&#8369;34,650</h2>
+              <div class="stat-change positive">+14.2% vs yesterday</div>
+            </div>
+            <div class="stat-icon blue">&#128179;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>Cash / E-Wallet</h4>
+              <h2>&#8369;16,250</h2>
+              <div class="stat-change positive">Settled at front desk</div>
+            </div>
+            <div class="stat-icon green">&#128181;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>HMO Covered</h4>
+              <h2>&#8369;18,400</h2>
+              <div class="stat-change positive">11 LOA claims</div>
+            </div>
+            <div class="stat-icon orange">&#129658;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>Pending LOA Review</h4>
+              <h2 id="pendingLoaCount">2</h2>
+              <div class="stat-change negative">Awaiting approval code</div>
+            </div>
+            <div class="stat-icon brown">&#9203;</div>
+          </div>
+        </section>
+
+        <!-- ACCREDITED HMO PROVIDERS -->
+        <section class="hmo-grid">
+          <div class="hmo-card">
+            <div class="hmo-card-top">
+              <span class="hmo-badge-tag">Maxicare</span>
+              <small>Accredited</small>
+            </div>
+            <h3>&#8369;7,800</h3>
+            <small>4 consultations &bull; 1 lab LOA</small>
+          </div>
+
+          <div class="hmo-card">
+            <div class="hmo-card-top">
+              <span class="hmo-badge-tag">Intellicare</span>
+              <small>Accredited</small>
+            </div>
+            <h3>&#8369;5,200</h3>
+            <small>3 consultations &bull; Active</small>
+          </div>
+
+          <div class="hmo-card">
+            <div class="hmo-card-top">
+              <span class="hmo-badge-tag">Medicard</span>
+              <small>Accredited</small>
+            </div>
+            <h3>&#8369;3,400</h3>
+            <small>2 consultations &bull; Active</small>
+          </div>
+
+          <div class="hmo-card">
+            <div class="hmo-card-top">
+              <span class="hmo-badge-tag">PhilCare</span>
+              <small>Accredited</small>
+            </div>
+            <h3>&#8369;2,000</h3>
+            <small>1 consultation &bull; Active</small>
+          </div>
+        </section>
+
+        <!-- BILLING & LOA TABLE -->
+        <section class="card table-card">
+          <div class="card-header">
+            <h3>Billing &amp; LOA Ledger</h3>
+          </div>
+
+          <div class="billing-toolbar">
+            <div class="billing-filters">
+              <input
+                type="text"
+                id="billingSearch"
+                class="billing-input"
+                placeholder="Search invoice, patient, HMO, or LOA..."
+              />
+              <select id="billingStatusFilter" class="billing-select">
+                <option value="all">All Payment / Claim Statuses</option>
+                <option value="completed">Paid / LOA Approved</option>
+                <option value="preparing">LOA Pending</option>
+                <option value="pending">Unpaid Balance</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="orders-table" id="billingTable">
+              <thead>
+                <tr>
+                  <th>Invoice #</th>
+                  <th>Patient Name</th>
+                  <th>Service</th>
+                  <th>Coverage / Method</th>
+                  <th>LOA / Ref #</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="billingBody">
+                <tr data-status="completed">
+                  <td><span class="invoice-id">INV-2026-411</span></td>
+                  <td><strong>Clarissa Mercado</strong></td>
+                  <td>Consultation + Meds</td>
+                  <td>Maxicare HMO</td>
+                  <td><span class="loa-code">LOA-MX-88412</span></td>
+                  <td><strong>&#8369;1,450</strong></td>
+                  <td><span class="status completed">LOA Approved</span></td>
+                  <td><button class="btn-billing" type="button" disabled>Verified</button></td>
+                </tr>
+                <tr data-status="preparing">
+                  <td><span class="invoice-id">INV-2026-412</span></td>
+                  <td><strong>Marco Villanueva</strong></td>
+                  <td>Lipid &amp; FBS Panel</td>
+                  <td>Intellicare HMO</td>
+                  <td><span class="loa-code">LOA-IC-55190</span></td>
+                  <td><strong>&#8369;2,350</strong></td>
+                  <td><span class="status preparing">LOA Pending</span></td>
+                  <td><button class="btn-billing approve-btn" type="button">Approve LOA</button></td>
+                </tr>
+                <tr data-status="completed">
+                  <td><span class="invoice-id">INV-2026-413</span></td>
+                  <td><strong>Paolo Gonzales</strong></td>
+                  <td>Pre-Employment Exam</td>
+                  <td>GCash (Out-of-Pocket)</td>
+                  <td><span class="loa-code">GC-9041827</span></td>
+                  <td><strong>&#8369;1,200</strong></td>
+                  <td><span class="status completed">Paid</span></td>
+                  <td><button class="btn-billing" type="button" disabled>Settled</button></td>
+                </tr>
+                <tr data-status="preparing">
+                  <td><span class="invoice-id">INV-2026-414</span></td>
+                  <td><strong>Hannah Bautista</strong></td>
+                  <td>Consultation + CBC</td>
+                  <td>Medicard HMO</td>
+                  <td><span class="loa-code">LOA-MC-77204</span></td>
+                  <td><strong>&#8369;1,850</strong></td>
+                  <td><span class="status preparing">LOA Pending</span></td>
+                  <td><button class="btn-billing approve-btn" type="button">Approve LOA</button></td>
+                </tr>
+                <tr data-status="pending">
+                  <td><span class="invoice-id">INV-2026-415</span></td>
+                  <td><strong>Rafael Navarro</strong></td>
+                  <td>Medical Certificate</td>
+                  <td>Cash (Front Desk)</td>
+                  <td><span class="loa-code">WALKIN-017</span></td>
+                  <td><strong>&#8369;500</strong></td>
+                  <td><span class="status pending">Unpaid</span></td>
+                  <td><button class="btn-billing settle-btn" type="button">Mark Paid</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- LOGOUT MODAL -->
+  <div class="logout-modal-overlay" id="logoutModal">
+    <div class="logout-modal">
+      <div class="logout-modal-icon">&#128682;</div>
+      <h2>Sign Out</h2>
+      <p>Are you sure you want to end your current clinic session?</p>
+      <div class="logout-modal-actions">
+        <button class="logout-cancel" id="cancelLogout" type="button">Cancel</button>
+        <button class="logout-confirm" id="confirmLogout" type="button">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.getElementById("mainContent");
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const profileBtn = document.getElementById("profileBtn");
+    const profileDropdown = document.getElementById("profileDropdown");
+    const logoutModal = document.getElementById("logoutModal");
+    const openLogoutModal = document.getElementById("openLogoutModal");
+    const cancelLogout = document.getElementById("cancelLogout");
+    const confirmLogout = document.getElementById("confirmLogout");
+    const billingSearch = document.getElementById("billingSearch");
+    const billingStatusFilter = document.getElementById("billingStatusFilter");
+    const billingBody = document.getElementById("billingBody");
+    const pendingLoaCount = document.getElementById("pendingLoaCount");
+    const hmoPendingBadge = document.getElementById("hmoPendingBadge");
+
+    menuToggleBtn.addEventListener("click", () => {
+      if (window.innerWidth <= 768) {
+        sidebar.classList.toggle("open");
+      } else {
+        sidebar.classList.toggle("collapsed");
+        mainContent.classList.toggle("sidebar-collapsed");
+      }
+    });
+
+    profileBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      profileDropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", () => {
+      profileDropdown.classList.remove("show");
+    });
+
+    openLogoutModal.addEventListener("click", () => {
+      profileDropdown.classList.remove("show");
+      logoutModal.classList.add("show");
+    });
+
+    cancelLogout.addEventListener("click", () => {
+      logoutModal.classList.remove("show");
+    });
+
+    confirmLogout.addEventListener("click", () => {
+      logoutModal.classList.remove("show");
+    });
+
+    function syncLoaCounts() {
+      const pending = billingBody.querySelectorAll('tr[data-status="preparing"]').length;
+      pendingLoaCount.textContent = pending;
+      hmoPendingBadge.textContent = pending;
+    }
+
+    function filterBilling() {
+      const term = billingSearch.value.toLowerCase().trim();
+      const status = billingStatusFilter.value;
+
+      billingBody.querySelectorAll("tr").forEach((row) => {
+        const matchesText = row.textContent.toLowerCase().includes(term);
+        const matchesStatus = status === "all" || row.getAttribute("data-status") === status;
+        row.style.display = matchesText && matchesStatus ? "" : "none";
+      });
+    }
+
+    billingBody.addEventListener("click", (e) => {
+      const row = e.target.closest("tr");
+      if (!row) return;
+      const badge = row.querySelector(".status");
+
+      if (e.target.classList.contains("approve-btn")) {
+        row.setAttribute("data-status", "completed");
+        badge.className = "status completed";
+        badge.textContent = "LOA Approved";
+        e.target.textContent = "Verified";
+        e.target.disabled = true;
+        syncLoaCounts();
+        filterBilling();
+      } else if (e.target.classList.contains("settle-btn")) {
+        row.setAttribute("data-status", "completed");
+        badge.className = "status completed";
+        badge.textContent = "Paid";
+        e.target.textContent = "Settled";
+        e.target.disabled = true;
+        filterBilling();
+      }
+    });
+
+    billingSearch.addEventListener("input", filterBilling);
+    billingStatusFilter.addEventListener("change", filterBilling);
+
+    syncLoaCounts();
+  </script>
+</body>
+</html>

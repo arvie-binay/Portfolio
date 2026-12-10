@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>King's BizOps Solutions</title>
+<link rel="icon" type="image/png" href="../../../image/Logo.png">
+  <link rel="stylesheet" href="css/doctor.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+        <div class="logo-icon">&#129489;&#8205;&#9877;&#65039;</div>
+        <div>
+          <h2>King's Clinic</h2>
+          <span>Calapan Branch</span>
+        </div>
+      </div>
+
+      <div class="menu-title">Main Menu</div>
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html"><span class="icon">&#128202;</span><span class="menu-text">Dashboard</span></a></li>
+        <li><a href="appointments.html"><span class="icon">&#128197;</span><span class="menu-text">Appointments</span></a></li>
+        <li><a href="patient.html"><span class="icon">&#129658;</span><span class="menu-text">Patient Queue</span></a></li>
+        <li><a href="doctor.html" class="active"><span class="icon">&#128104;&#8205;&#9877;&#65039;</span><span class="menu-text">Doctors On Duty</span></a></li>
+        <li><a href="medicalrecords.html"><span class="icon">&#128203;</span><span class="menu-text">Medical Records</span></a></li>
+      </ul>
+
+      <div class="menu-title">Operations</div>
+      <ul class="sidebar-menu">
+        <li><a href="stock.html"><span class="icon">&#128138;</span><span class="menu-text">Pharmacy &amp; Stock</span></a></li>
+        <li><a href="billing.html"><span class="icon">&#128179;</span><span class="menu-text">Billing &amp; HMO</span></a></li>
+        <li><a href="clinicreports.html"><span class="icon">&#128200;</span><span class="menu-text">Clinic Reports</span></a></li>
+        <li><a href="settings.html"><span class="icon">&#9881;</span><span class="menu-text">Settings</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main" id="mainContent">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggleBtn" type="button" aria-label="Toggle Sidebar">&#9776;</button>
+          <div class="page-title">
+            <h1>Doctors on Duty</h1>
+            <p>Thursday, December 10, 2026 &bull; Calapan City Branch</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="notification" id="notifBtn" title="Shift &amp; Room Alerts">
+            &#128276;
+            <span class="notification-badge">4</span>
+          </div>
+
+          <div class="user-dropdown">
+            <button class="user-profile-btn" id="profileBtn" type="button">
+              <div class="user">
+                <div class="user-avatar">KA</div>
+                <div class="user-info">
+                  <strong>King Arvie Binay</strong>
+                  <small>Clinic Administrator</small>
+                </div>
+              </div>
+              <span class="dropdown-arrow">&#9662;</span>
+            </button>
+
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar">KA</div>
+                <div>
+                  <strong>King Arvie Binay</strong>
+                  <small>admin@kingsclinic.ph</small>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="#profile" class="dropdown-item">
+                <span>&#128100;</span>
+                <div>
+                  <strong>My Profile</strong>
+                  <small>Account &amp; role details</small>
+                </div>
+              </a>
+              <a href="#settings" class="dropdown-item">
+                <span>&#9881;</span>
+                <div>
+                  <strong>Clinic Preferences</strong>
+                  <small>Hours, HMO &amp; queue rules</small>
+                </div>
+              </a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item logout-item" id="openLogoutModal" type="button">
+                <span>&#128682;</span>
+                <div>
+                  <strong>Sign Out</strong>
+                  <small>End current clinic session</small>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <main class="content">
+        <div class="welcome">
+          <h2>Medical Staff &amp; Shift Roster</h2>
+          <p>Monitor active physicians, assigned consultation rooms, and shift availability.</p>
+        </div>
+
+        <!-- DUTY SUMMARY STATS -->
+        <section class="stats">
+          <div class="stat-card">
+            <div>
+              <h4>On Duty Now</h4>
+              <h2 id="onDutyCount">4</h2>
+              <div class="stat-change positive">All rooms staffed</div>
+            </div>
+            <div class="stat-icon blue">&#129489;&#8205;&#9877;&#65039;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>In Consultation</h4>
+              <h2 id="inSessionCount">2</h2>
+              <div class="stat-change positive">Rooms 1 &amp; 3 active</div>
+            </div>
+            <div class="stat-icon orange">&#129658;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>Available</h4>
+              <h2 id="availableCount">2</h2>
+              <div class="stat-change positive">Ready for walk-ins</div>
+            </div>
+            <div class="stat-icon green">&#10004;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>Off Shift / On Call</h4>
+              <h2 id="offDutyCount">2</h2>
+              <div class="stat-change negative">Afternoon / evening</div>
+            </div>
+            <div class="stat-icon brown">&#128337;</div>
+          </div>
+        </section>
+
+        <!-- ACTIVE DOCTORS CARDS -->
+        <section class="doctors-grid" id="doctorsCards">
+          <div class="doctor-card" data-status="available">
+            <div class="doctor-top">
+              <div class="doctor-identity">
+                <div class="doctor-avatar">MS</div>
+                <div class="doctor-meta">
+                  <h4>Dr. Maria Santos, MD</h4>
+                  <span>General &amp; Family Medicine</span>
+                </div>
+              </div>
+              <span class="status completed">Available</span>
+            </div>
+            <div class="doctor-details">
+              <div>
+                <small>Assigned Room</small>
+                <strong>Consultation Room 1</strong>
+              </div>
+              <div>
+                <small>Shift Hours</small>
+                <strong>08:00 AM – 04:00 PM</strong>
+              </div>
+            </div>
+            <div class="doctor-footer">
+              <small style="color:#7890a6;">Patients seen: <strong>9</strong></small>
+              <button class="btn-duty-action toggle-duty-btn" type="button">Toggle Status</button>
+            </div>
+          </div>
+
+          <div class="doctor-card" data-status="busy">
+            <div class="doctor-top">
+              <div class="doctor-identity">
+                <div class="doctor-avatar">JL</div>
+                <div class="doctor-meta">
+                  <h4>Dr. Jose Lim, MD</h4>
+                  <span>Internal Medicine</span>
+                </div>
+              </div>
+              <span class="status preparing">In Consultation</span>
+            </div>
+            <div class="doctor-details">
+              <div>
+                <small>Assigned Room</small>
+                <strong>Consultation Room 2</strong>
+              </div>
+              <div>
+                <small>Shift Hours</small>
+                <strong>08:00 AM – 05:00 PM</strong>
+              </div>
+            </div>
+            <div class="doctor-footer">
+              <small style="color:#7890a6;">Patients seen: <strong>11</strong></small>
+              <button class="btn-duty-action toggle-duty-btn" type="button">Toggle Status</button>
+            </div>
+          </div>
+
+          <div class="doctor-card" data-status="available">
+            <div class="doctor-top">
+              <div class="doctor-identity">
+                <div class="doctor-avatar">AC</div>
+                <div class="doctor-meta">
+                  <h4>Dr. Angela Cruz, MD</h4>
+                  <span>Pediatrics</span>
+                </div>
+              </div>
+              <span class="status completed">Available</span>
+            </div>
+            <div class="doctor-details">
+              <div>
+                <small>Assigned Room</small>
+                <strong>Pedia Room 3</strong>
+              </div>
+              <div>
+                <small>Shift Hours</small>
+                <strong>09:00 AM – 05:00 PM</strong>
+              </div>
+            </div>
+            <div class="doctor-footer">
+              <small style="color:#7890a6;">Patients seen: <strong>7</strong></small>
+              <button class="btn-duty-action toggle-duty-btn" type="button">Toggle Status</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FULL SHIFT SCHEDULE TABLE -->
+        <section class="card table-card">
+          <div class="card-header">
+            <h3>Full Shift Schedule</h3>
+          </div>
+
+          <div class="duty-toolbar">
+            <div class="duty-filters">
+              <input
+                type="text"
+                id="doctorSearch"
+                class="duty-input"
+                placeholder="Search doctor, specialty, or room..."
+              />
+              <select id="dutyStatusFilter" class="duty-select">
+                <option value="all">All Duty Statuses</option>
+                <option value="available">Available</option>
+                <option value="busy">In Consultation</option>
+                <option value="offduty">Off Shift</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Doctor</th>
+                  <th>Specialty</th>
+                  <th>Room / Station</th>
+                  <th>Shift Schedule</th>
+                  <th>Queue Load</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="rosterBody">
+                <tr data-status="available">
+                  <td><strong>Dr. Maria Santos, MD</strong></td>
+                  <td>General &amp; Family Medicine</td>
+                  <td>Consultation Room 1</td>
+                  <td>08:00 AM – 04:00 PM</td>
+                  <td>2 waiting</td>
+                  <td><span class="status completed">Available</span></td>
+                </tr>
+                <tr data-status="busy">
+                  <td><strong>Dr. Jose Lim, MD</strong></td>
+                  <td>Internal Medicine</td>
+                  <td>Consultation Room 2</td>
+                  <td>08:00 AM – 05:00 PM</td>
+                  <td>3 waiting</td>
+                  <td><span class="status preparing">In Consultation</span></td>
+                </tr>
+                <tr data-status="available">
+                  <td><strong>Dr. Angela Cruz, MD</strong></td>
+                  <td>Pediatrics</td>
+                  <td>Pedia Room 3</td>
+                  <td>09:00 AM – 05:00 PM</td>
+                  <td>1 waiting</td>
+                  <td><span class="status completed">Available</span></td>
+                </tr>
+                <tr data-status="busy">
+                  <td><strong>Dr. Patrick Reyes, MD</strong></td>
+                  <td>OB-GYN &amp; Ultrasound</td>
+                  <td>Diagnostics Room 4</td>
+                  <td>10:00 AM – 06:00 PM</td>
+                  <td>2 waiting</td>
+                  <td><span class="status preparing">In Consultation</span></td>
+                </tr>
+                <tr data-status="offduty">
+                  <td><strong>Dr. Camille Navarro, MD</strong></td>
+                  <td>Dermatology</td>
+                  <td>Consultation Room 2</td>
+                  <td>01:00 PM – 07:00 PM</td>
+                  <td>0 waiting</td>
+                  <td><span class="status offduty">Off Shift</span></td>
+                </tr>
+                <tr data-status="offduty">
+                  <td><strong>Dr. Victor Mendoza, MD</strong></td>
+                  <td>Cardiology (On-Call)</td>
+                  <td>Room 1 (Afternoon)</td>
+                  <td>02:00 PM – 08:00 PM</td>
+                  <td>0 waiting</td>
+                  <td><span class="status offduty">Off Shift</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- LOGOUT MODAL -->
+  <div class="logout-modal-overlay" id="logoutModal">
+    <div class="logout-modal">
+      <div class="logout-modal-icon">&#128682;</div>
+      <h2>Sign Out</h2>
+      <p>Are you sure you want to end your current clinic session?</p>
+      <div class="logout-modal-actions">
+        <button class="logout-cancel" id="cancelLogout" type="button">Cancel</button>
+        <button class="logout-confirm" id="confirmLogout" type="button">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.getElementById("mainContent");
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const profileBtn = document.getElementById("profileBtn");
+    const profileDropdown = document.getElementById("profileDropdown");
+    const logoutModal = document.getElementById("logoutModal");
+    const openLogoutModal = document.getElementById("openLogoutModal");
+    const cancelLogout = document.getElementById("cancelLogout");
+    const confirmLogout = document.getElementById("confirmLogout");
+    const doctorSearch = document.getElementById("doctorSearch");
+    const dutyStatusFilter = document.getElementById("dutyStatusFilter");
+    const rosterBody = document.getElementById("rosterBody");
+
+    menuToggleBtn.addEventListener("click", () => {
+      if (window.innerWidth <= 768) {
+        sidebar.classList.toggle("open");
+      } else {
+        sidebar.classList.toggle("collapsed");
+        mainContent.classList.toggle("sidebar-collapsed");
+      }
+    });
+
+    profileBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      profileDropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", () => {
+      profileDropdown.classList.remove("show");
+    });
+
+    openLogoutModal.addEventListener("click", () => {
+      profileDropdown.classList.remove("show");
+      logoutModal.classList.add("show");
+    });
+
+    cancelLogout.addEventListener("click", () => {
+      logoutModal.classList.remove("show");
+    });
+
+    confirmLogout.addEventListener("click", () => {
+      logoutModal.classList.remove("show");
+    });
+
+    // Toggle status on Doctor Cards
+    document.querySelectorAll(".toggle-duty-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".doctor-card");
+        const badge = card.querySelector(".status");
+        const current = card.getAttribute("data-status");
+
+        if (current === "available") {
+          card.setAttribute("data-status", "busy");
+          badge.className = "status preparing";
+          badge.textContent = "In Consultation";
+        } else if (current === "busy") {
+          card.setAttribute("data-status", "offduty");
+          badge.className = "status offduty";
+          badge.textContent = "Off Shift";
+        } else {
+          card.setAttribute("data-status", "available");
+          badge.className = "status completed";
+          badge.textContent = "Available";
+        }
+      });
+    });
+
+    // Search & filter roster table
+    function filterRoster() {
+      const query = doctorSearch.value.toLowerCase().trim();
+      const status = dutyStatusFilter.value;
+
+      rosterBody.querySelectorAll("tr").forEach((row) => {
+        const matchesText = row.textContent.toLowerCase().includes(query);
+        const matchesStatus = status === "all" || row.getAttribute("data-status") === status;
+        row.style.display = matchesText && matchesStatus ? "" : "none";
+      });
+    }
+
+    doctorSearch.addEventListener("input", filterRoster);
+    dutyStatusFilter.addEventListener("change", filterRoster);
+  </script>
+</body>
+</html>

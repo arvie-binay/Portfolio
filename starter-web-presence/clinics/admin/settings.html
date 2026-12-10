@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>King's BizOps Solutions</title>
+  <link rel="icon" type="image/png" href="../../../image/Logo.png">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+        <div class="logo-icon">&#129489;&#8205;&#9877;&#65039;</div>
+        <div>
+          <h2>King's Clinic</h2>
+          <span>Calapan Branch</span>
+        </div>
+      </div>
+
+      <div class="menu-title">Main Menu</div>
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html"><span class="icon">&#128202;</span><span class="menu-text">Dashboard</span></a></li>
+        <li><a href="appointments.html"><span class="icon">&#128197;</span><span class="menu-text">Appointments</span></a></li>
+        <li><a href="patient.html"><span class="icon">&#129658;</span><span class="menu-text">Patient Queue</span></a></li>
+        <li><a href="doctor.html"><span class="icon">&#128104;&#8205;&#9877;&#65039;</span><span class="menu-text">Doctors On Duty</span></a></li>
+        <li><a href="medicalrecords.html"><span class="icon">&#128203;</span><span class="menu-text">Medical Records</span></a></li>
+      </ul>
+
+      <div class="menu-title">Operations</div>
+      <ul class="sidebar-menu">
+        <li><a href="stock.html"><span class="icon">&#128138;</span><span class="menu-text">Pharmacy &amp; Stock</span></a></li>
+        <li><a href="billing.html"><span class="icon">&#128179;</span><span class="menu-text">Billing &amp; HMO</span></a></li>
+        <li><a href="clinicreports.html"><span class="icon">&#128200;</span><span class="menu-text">Clinic Reports</span></a></li>
+        <li><a href="settings.html" class="active"><span class="icon">&#9881;</span><span class="menu-text">Settings</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main" id="mainContent">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggleBtn" type="button" aria-label="Toggle Sidebar">&#9776;</button>
+          <div class="page-title">
+            <h1>Settings</h1>
+            <p>Branch details, queue rules &amp; HMO preferences &bull; Calapan City Branch</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="notification" id="notifBtn" title="System Alerts">
+            &#128276;
+            <span class="notification-badge">4</span>
+          </div>
+
+          <div class="user-dropdown">
+            <button class="user-profile-btn" id="profileBtn" type="button">
+              <div class="user">
+                <div class="user-avatar">KA</div>
+                <div class="user-info">
+                  <strong>King Arvie Binay</strong>
+                  <small>Clinic Administrator</small>
+                </div>
+              </div>
+              <span class="dropdown-arrow">&#9662;</span>
+            </button>
+
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar">KA</div>
+                <div>
+                  <strong>King Arvie Binay</strong>
+                  <small>admin@kingsclinic.ph</small>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="#profile" class="dropdown-item">
+                <span>&#128100;</span>
+                <div>
+                  <strong>My Profile</strong>
+                  <small>Account &amp; role details</small>
+                </div>
+              </a>
+              <a href="clinic-settings.html" class="dropdown-item">
+                <span>&#9881;</span>
+                <div>
+                  <strong>Clinic Preferences</strong>
+                  <small>Hours, HMO &amp; queue rules</small>
+                </div>
+              </a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item logout-item" id="openLogoutModal" type="button">
+                <span>&#128682;</span>
+                <div>
+                  <strong>Sign Out</strong>
+                  <small>End current clinic session</small>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <main class="content">
+        <div class="welcome">
+          <h2>Clinic &amp; System Settings</h2>
+          <p>Configure branch profile details, operating hours, queue rules, and HMO/billing options.</p>
+        </div>
+
+        <form id="settingsForm">
+          <div class="settings-grid">
+            <!-- BRANCH PROFILE -->
+            <section class="card">
+              <div class="card-header">
+                <h3>Branch Information</h3>
+              </div>
+
+              <div class="form-group">
+                <label for="clinicName">Clinic Name</label>
+                <input type="text" id="clinicName" class="form-control" value="King's Clinic" />
+              </div>
+
+              <div class="form-group">
+                <label for="branchName">Branch Location</label>
+                <input type="text" id="branchName" class="form-control" value="Calapan City Branch, Oriental Mindoro" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="openTime">Opening Time</label>
+                  <input type="time" id="openTime" class="form-control" value="08:00" />
+                </div>
+                <div class="form-group">
+                  <label for="closeTime">Closing Time</label>
+                  <input type="time" id="closeTime" class="form-control" value="18:00" />
+                </div>
+              </div>
+            </section>
+
+            <!-- QUEUE & APPOINTMENT RULES -->
+            <section class="card">
+              <div class="card-header">
+                <h3>Queue &amp; Consultation Rules</h3>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="slotDuration">Default Slot (Minutes)</label>
+                  <select id="slotDuration" class="form-select">
+                    <option value="15">15 Minutes</option>
+                    <option value="20" selected>20 Minutes</option>
+                    <option value="30">30 Minutes</option>
+                    <option value="45">45 Minutes</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="dailyWalkinCap">Daily Walk-In Limit</label>
+                  <input type="number" id="dailyWalkinCap" class="form-control" value="35" min="1" max="200" />
+                </div>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <strong>Auto-Advance Queue Numbers</strong>
+                  <small>Call next waiting patient when current visit is marked done</small>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="autoAdvanceQueue" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <strong>Priority Lane for Seniors &amp; PWDs</strong>
+                  <small>Highlight senior and PWD tickets in the live queue</small>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="priorityLane" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </section>
+
+            <!-- BILLING & HMO SETTINGS -->
+            <section class="card">
+              <div class="card-header">
+                <h3>Billing &amp; HMO Defaults</h3>
+              </div>
+
+              <div class="form-group">
+                <label for="defaultConsultFee">Standard Consultation Fee (PHP)</label>
+                <input type="number" id="defaultConsultFee" class="form-control" value="500" min="0" step="50" />
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <strong>Require LOA Code for HMO Claims</strong>
+                  <small>Flag HMO entries as pending until authorization code is verified</small>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="requireLoa" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <strong>Accept GCash &amp; E-Wallet Payments</strong>
+                  <small>Show digital payment option on front-desk invoices</small>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="acceptEwallet" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </section>
+
+            <!-- ALERTS & PHARMACY -->
+            <section class="card">
+              <div class="card-header">
+                <h3>Alerts &amp; Pharmacy</h3>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <strong>Low-Stock Pharmacy Alerts</strong>
+                  <small>Notify front desk when medicine falls to or below reorder level</small>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="lowStockAlerts" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <strong>End-of-Day Census Summary</strong>
+                  <small>Prepare daily patient and collection report at closing time</small>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="eodSummary" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="form-group" style="margin-top: 12px;">
+                <label for="adminEmail">Administrator Notification Email</label>
+                <input type="email" id="adminEmail" class="form-control" value="admin@kingsclinic.ph" />
+              </div>
+            </section>
+          </div>
+
+          <div class="settings-footer">
+            <div class="save-status" id="saveStatus"></div>
+            <div class="btn-group">
+              <button type="button" class="btn-reset" id="resetDefaultsBtn">Reset Defaults</button>
+              <button type="submit" class="btn-save">Save Changes</button>
+            </div>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <!-- LOGOUT MODAL -->
+  <div class="logout-modal-overlay" id="logoutModal">
+    <div class="logout-modal">
+      <div class="logout-modal-icon">&#128682;</div>
+      <h2>Sign Out</h2>
+      <p>Are you sure you want to end your current clinic session?</p>
+      <div class="logout-modal-actions">
+        <button class="logout-cancel" id="cancelLogout" type="button">Cancel</button>
+        <button class="logout-confirm" id="confirmLogout" type="button">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.getElementById("mainContent");
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const profileBtn = document.getElementById("profileBtn");
+    const profileDropdown = document.getElementById("profileDropdown");
+    const logoutModal = document.getElementById("logoutModal");
+    const openLogoutModal = document.getElementById("openLogoutModal");
+    const cancelLogout = document.getElementById("cancelLogout");
+    const confirmLogout = document.getElementById("confirmLogout");
+
+    const settingsForm = document.getElementById("settingsForm");
+    const resetDefaultsBtn = document.getElementById("resetDefaultsBtn");
+    const saveStatus = document.getElementById("saveStatus");
+
+    menuToggleBtn.addEventListener("click", () => {
+      if (window.innerWidth <= 768) {
+        sidebar.classList.toggle("open");
+      } else {
+        sidebar.classList.toggle("collapsed");
+        mainContent.classList.toggle("sidebar-collapsed");
+      }
+    });
+
+    profileBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      profileDropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", () => {
+      profileDropdown.classList.remove("show");
+    });
+
+    openLogoutModal.addEventListener("click", () => {
+      profileDropdown.classList.remove("show");
+      logoutModal.classList.add("show");
+    });
+
+    cancelLogout.addEventListener("click", () => {
+      logoutModal.classList.remove("show");
+    });
+
+    confirmLogout.addEventListener("click", () => {
+      logoutModal.classList.remove("show");
+    });
+
+    settingsForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      saveStatus.textContent = "Settings saved for King's Clinic (Calapan City Branch).";
+    });
+
+    resetDefaultsBtn.addEventListener("click", () => {
+      document.getElementById("clinicName").value = "King's Clinic";
+      document.getElementById("branchName").value = "Calapan City Branch, Oriental Mindoro";
+      document.getElementById("openTime").value = "08:00";
+      document.getElementById("closeTime").value = "18:00";
+      document.getElementById("slotDuration").value = "20";
+      document.getElementById("dailyWalkinCap").value = "35";
+      document.getElementById("defaultConsultFee").value = "500";
+      document.getElementById("adminEmail").value = "admin@kingsclinic.ph";
+
+      document.getElementById("autoAdvanceQueue").checked = true;
+      document.getElementById("priorityLane").checked = true;
+      document.getElementById("requireLoa").checked = true;
+      document.getElementById("acceptEwallet").checked = true;
+      document.getElementById("lowStockAlerts").checked = true;
+      document.getElementById("eodSummary").checked = true;
+
+      saveStatus.textContent = "Default clinic settings restored.";
+    });
+  </script>
+</body>
+</html>

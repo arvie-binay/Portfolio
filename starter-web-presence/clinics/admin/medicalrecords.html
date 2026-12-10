@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>King's BizOps Solutions</title>
+  <link rel="icon" type="image/png" href="../../../image/Logo.png">
+  <link rel="stylesheet" href="css/medicalrecords.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+        <div class="logo-icon">&#129489;&#8205;&#9877;&#65039;</div>
+        <div>
+          <h2>King's Clinic</h2>
+          <span>Calapan Branch</span>
+        </div>
+      </div>
+
+      <div class="menu-title">Main Menu</div>
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html"><span class="icon">&#128202;</span><span class="menu-text">Dashboard</span></a></li>
+        <li><a href="appointments.html"><span class="icon">&#128197;</span><span class="menu-text">Appointments</span></a></li>
+        <li><a href="patient.html"><span class="icon">&#129658;</span><span class="menu-text">Patient Queue</span></a></li>
+        <li><a href="doctor.html"><span class="icon">&#128104;&#8205;&#9877;&#65039;</span><span class="menu-text">Doctors On Duty</span></a></li>
+        <li><a href="medicalrecords.html" class="active"><span class="icon">&#128203;</span><span class="menu-text">Medical Records</span></a></li>
+      </ul>
+
+      <div class="menu-title">Operations</div>
+      <ul class="sidebar-menu">
+        <li><a href="stock.html"><span class="icon">&#128138;</span><span class="menu-text">Pharmacy &amp; Stock</span></a></li>
+        <li><a href="billing.html"><span class="icon">&#128179;</span><span class="menu-text">Billing &amp; HMO</span></a></li>
+        <li><a href="clinicreports.html"><span class="icon">&#128200;</span><span class="menu-text">Clinic Reports</span></a></li>
+        <li><a href="settings.html"><span class="icon">&#9881;</span><span class="menu-text">Settings</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main" id="mainContent">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggleBtn" type="button" aria-label="Toggle Sidebar">&#9776;</button>
+          <div class="page-title">
+            <h1>Medical Records</h1>
+            <p>Patient charts, diagnoses &amp; lab summaries &bull; Calapan City Branch</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="notification" id="notifBtn" title="Record &amp; Lab Updates">
+            &#128276;
+            <span class="notification-badge">4</span>
+          </div>
+
+          <div class="user-dropdown">
+            <button class="user-profile-btn" id="profileBtn" type="button">
+              <div class="user">
+                <div class="user-avatar">KA</div>
+                <div class="user-info">
+                  <strong>King Arvie Binay</strong>
+                  <small>Clinic Administrator</small>
+                </div>
+              </div>
+              <span class="dropdown-arrow">&#9662;</span>
+            </button>
+
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar">KA</div>
+                <div>
+                  <strong>King Arvie Binay</strong>
+                  <small>admin@kingsclinic.ph</small>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="#profile" class="dropdown-item">
+                <span>&#128100;</span>
+                <div>
+                  <strong>My Profile</strong>
+                  <small>Account &amp; role details</small>
+                </div>
+              </a>
+              <a href="#settings" class="dropdown-item">
+                <span>&#9881;</span>
+                <div>
+                  <strong>Clinic Preferences</strong>
+                  <small>Hours, HMO &amp; queue rules</small>
+                </div>
+              </a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item logout-item" id="openLogoutModal" type="button">
+                <span>&#128682;</span>
+                <div>
+                  <strong>Sign Out</strong>
+                  <small>End current clinic session</small>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <main class="content">
+        <div class="welcome">
+          <h2>Patient Medical Records</h2>
+          <p>Search consultation charts, primary diagnoses, attending physicians, and lab results.</p>
+        </div>
+
+        <!-- SUMMARY STATS -->
+        <section class="stats">
+          <div class="stat-card">
+            <div>
+              <h4>Total Charts</h4>
+              <h2>1,428</h2>
+              <div class="stat-change positive">+18 added this week</div>
+            </div>
+            <div class="stat-icon blue">&#129658;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>Finalized Today</h4>
+              <h2>16</h2>
+              <div class="stat-change positive">Signed by physicians</div>
+            </div>
+            <div class="stat-icon green">&#10004;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>Pending Lab Review</h4>
+              <h2>5</h2>
+              <div class="stat-change negative">Awaiting lab upload</div>
+            </div>
+            <div class="stat-icon orange">&#129514;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>Follow-Up Due</h4>
+              <h2>9</h2>
+              <div class="stat-change positive">Next 7 days</div>
+            </div>
+            <div class="stat-icon brown">&#128203;</div>
+          </div>
+        </section>
+
+        <!-- RECORDS TABLE CARD -->
+        <section class="card table-card">
+          <div class="card-header">
+            <h3>Consultation &amp; Chart Directory</h3>
+          </div>
+
+          <div class="records-toolbar">
+            <div class="records-filters">
+              <input
+                type="text"
+                id="recordSearch"
+                class="records-input"
+                placeholder="Search record ID, patient, or diagnosis..."
+              />
+              <select id="recordStatusFilter" class="records-select">
+                <option value="all">All Record Statuses</option>
+                <option value="completed">Finalized</option>
+                <option value="preparing">Pending Lab</option>
+                <option value="pending">Follow-Up</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="orders-table" id="recordsTable">
+              <thead>
+                <tr>
+                  <th>Record ID</th>
+                  <th>Patient Name</th>
+                  <th>Age / Sex</th>
+                  <th>Primary Diagnosis</th>
+                  <th>Attending Doctor</th>
+                  <th>Last Visit</th>
+                  <th>Status</th>
+                  <th>Chart</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody">
+                <tr
+                  data-status="completed"
+                  data-id="MR-2026-084"
+                  data-patient="Clarissa Mercado"
+                  data-demographics="29 yrs • Female"
+                  data-diagnosis="Acute Upper Respiratory Tract Infection"
+                  data-doctor="Dr. Maria Santos, MD"
+                  data-visit="Dec 10, 2026"
+                  data-status-label="Finalized"
+                  data-notes="BP 118/76 mmHg, Temp 36.8°C. Prescribed oral hydration, saline nasal spray, and 5-day symptomatic care. Return if fever persists beyond 48 hours."
+                >
+                  <td><span class="record-id">MR-2026-084</span></td>
+                  <td><strong>Clarissa Mercado</strong></td>
+                  <td>29 yrs • F</td>
+                  <td>Acute URI</td>
+                  <td>Dr. Maria Santos, MD</td>
+                  <td>Dec 10, 2026</td>
+                  <td><span class="status completed">Finalized</span></td>
+                  <td><button class="btn-record-view open-record-btn" type="button">View Chart</button></td>
+                </tr>
+                <tr
+                  data-status="preparing"
+                  data-id="MR-2026-083"
+                  data-patient="Marco Villanueva"
+                  data-demographics="44 yrs • Male"
+                  data-diagnosis="Routine Lipid &amp; Metabolic Panel"
+                  data-doctor="Dr. Jose Lim, MD"
+                  data-visit="Dec 10, 2026"
+                  data-status-label="Pending Lab"
+                  data-notes="Fasting blood sample collected at 08:40 AM for FBS and lipid profile. Chart will be finalized upon laboratory result verification."
+                >
+                  <td><span class="record-id">MR-2026-083</span></td>
+                  <td><strong>Marco Villanueva</strong></td>
+                  <td>44 yrs • M</td>
+                  <td>Lipid &amp; Metabolic Panel</td>
+                  <td>Dr. Jose Lim, MD</td>
+                  <td>Dec 10, 2026</td>
+                  <td><span class="status preparing">Pending Lab</span></td>
+                  <td><button class="btn-record-view open-record-btn" type="button">View Chart</button></td>
+                </tr>
+                <tr
+                  data-status="pending"
+                  data-id="MR-2026-082"
+                  data-patient="Sofia Dimaculangan"
+                  data-demographics="36 yrs • Female"
+                  data-diagnosis="Essential Hypertension (Follow-Up)"
+                  data-doctor="Dr. Jose Lim, MD"
+                  data-visit="Dec 08, 2026"
+                  data-status-label="Follow-Up"
+                  data-notes="BP improved to 126/82 mmHg on maintenance therapy. Home BP log reviewed; scheduled 2-week follow-up with renal panel."
+                >
+                  <td><span class="record-id">MR-2026-082</span></td>
+                  <td><strong>Sofia Dimaculangan</strong></td>
+                  <td>36 yrs • F</td>
+                  <td>Hypertension Follow-Up</td>
+                  <td>Dr. Jose Lim, MD</td>
+                  <td>Dec 08, 2026</td>
+                  <td><span class="status pending">Follow-Up</span></td>
+                  <td><button class="btn-record-view open-record-btn" type="button">View Chart</button></td>
+                </tr>
+                <tr
+                  data-status="completed"
+                  data-id="MR-2026-081"
+                  data-patient="Paolo Gonzales"
+                  data-demographics="24 yrs • Male"
+                  data-diagnosis="Pre-Employment Medical Clearance"
+                  data-doctor="Dr. Maria Santos, MD"
+                  data-visit="Dec 07, 2026"
+                  data-status-label="Finalized"
+                  data-notes="Physical exam normal; chest X-ray and urinalysis clear. Cleared fit for office and light field duties."
+                >
+                  <td><span class="record-id">MR-2026-081</span></td>
+                  <td><strong>Paolo Gonzales</strong></td>
+                  <td>24 yrs • M</td>
+                  <td>Medical Clearance</td>
+                  <td>Dr. Maria Santos, MD</td>
+                  <td>Dec 07, 2026</td>
+                  <td><span class="status completed">Finalized</span></td>
+                  <td><button class="btn-record-view open-record-btn" type="button">View Chart</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- CHART SUMMARY MODAL -->
+  <div class="record-modal-overlay" id="recordModal">
+    <div class="record-modal">
+      <div class="record-modal-top">
+        <h3 id="modalRecordTitle">Medical Chart</h3>
+        <button class="record-close-btn" id="closeRecordModal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="record-grid">
+        <div class="record-field">
+          <small>Patient</small>
+          <strong id="modalPatient">—</strong>
+        </div>
+        <div class="record-field">
+          <small>Age / Sex</small>
+          <strong id="modalDemographics">—</strong>
+        </div>
+        <div class="record-field">
+          <small>Attending Doctor</small>
+          <strong id="modalDoctor">—</strong>
+        </div>
+        <div class="record-field">
+          <small>Visit Date &amp; Status</small>
+          <strong id="modalVisitStatus">—</strong>
+        </div>
+      </div>
+      <div class="record-field" style="margin-bottom: 12px;">
+        <small>Primary Diagnosis</small>
+        <strong id="modalDiagnosis">—</strong>
+      </div>
+      <div class="record-notes-box" id="modalNotes">—</div>
+      <div style="text-align: right;">
+        <button class="btn-record-view" id="doneRecordModal" type="button">Close Chart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGOUT MODAL -->
+  <div class="logout-modal-overlay" id="logoutModal">
+    <div class="logout-modal">
+      <div class="logout-modal-icon">&#128682;</div>
+      <h2>Sign Out</h2>
+      <p>Are you sure you want to end your current clinic session?</p>
+      <div class="logout-modal-actions">
+        <button class="logout-cancel" id="cancelLogout" type="button">Cancel</button>
+        <button class="logout-confirm" id="confirmLogout" type="button">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.getElementById("mainContent");
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const profileBtn = document.getElementById("profileBtn");
+    const profileDropdown = document.getElementById("profileDropdown");
+    const logoutModal = document.getElementById("logoutModal");
+    const openLogoutModal = document.getElementById("openLogoutModal");
+    const cancelLogout = document.getElementById("cancelLogout");
+    const confirmLogout = document.getElementById("confirmLogout");
+    const recordSearch = document.getElementById("recordSearch");
+    const recordStatusFilter = document.getElementById("recordStatusFilter");
+    const recordsBody = document.getElementById("recordsBody");
+
+    const recordModal = document.getElementById("recordModal");
+    const closeRecordModal = document.getElementById("closeRecordModal");
+    const doneRecordModal = document.getElementById("doneRecordModal");
+
+    menuToggleBtn.addEventListener("click", () => {
+      if (window.innerWidth <= 768) {
+        sidebar.classList.toggle("open");
+      } else {
+        sidebar.classList.toggle("collapsed");
+        mainContent.classList.toggle("sidebar-collapsed");
+      }
+    });
+
+    profileBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      profileDropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", () => {
+      profileDropdown.classList.remove("show");
+    });
+
+    openLogoutModal.addEventListener("click", () => {
+      profileDropdown.classList.remove("show");
+      logoutModal.classList.add("show");
+    });
+
+    cancelLogout.addEventListener("click", () => {
+      logoutModal.classList.remove("show");
+    });
+
+    confirmLogout.addEventListener("click", () => {
+      logoutModal.classList.remove("show");
+    });
+
+    function filterRecords() {
+      const term = recordSearch.value.toLowerCase().trim();
+      const status = recordStatusFilter.value;
+
+      recordsBody.querySelectorAll("tr").forEach((row) => {
+        const matchesText = row.textContent.toLowerCase().includes(term);
+        const matchesStatus = status === "all" || row.getAttribute("data-status") === status;
+        row.style.display = matchesText && matchesStatus ? "" : "none";
+      });
+    }
+
+    recordSearch.addEventListener("input", filterRecords);
+    recordStatusFilter.addEventListener("change", filterRecords);
+
+    recordsBody.addEventListener("click", (e) => {
+      const btn = e.target.closest(".open-record-btn");
+      if (!btn) return;
+      const row = btn.closest("tr");
+
+      document.getElementById("modalRecordTitle").textContent = `Chart • ${row.dataset.id}`;
+      document.getElementById("modalPatient").textContent = row.dataset.patient;
+      document.getElementById("modalDemographics").textContent = row.dataset.demographics;
+      document.getElementById("modalDoctor").textContent = row.dataset.doctor;
+      document.getElementById("modalVisitStatus").textContent = `${row.dataset.visit} (${row.dataset.statusLabel})`;
+      document.getElementById("modalDiagnosis").textContent = row.dataset.diagnosis;
+      document.getElementById("modalNotes").textContent = row.dataset.notes;
+
+      recordModal.classList.add("show");
+    });
+
+    function hideRecordModal() {
+      recordModal.classList.remove("show");
+    }
+
+    closeRecordModal.addEventListener("click", hideRecordModal);
+    doneRecordModal.addEventListener("click", hideRecordModal);
+    recordModal.addEventListener("click", (e) => {
+      if (e.target === recordModal) hideRecordModal();
+    });
+  </script>
+</body>
+</html>

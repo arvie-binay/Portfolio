@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>King's BizOps Solutions</title>
+<link rel="icon" type="image/png" href="../../../image/Logo.png">
+  <link rel="stylesheet" href="css/patient.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v20M2 12h20"/>
+              </svg>
+            </div>
+            <div>
+              <h2>ClinicHub</h2>
+              <span>Patient &amp; Operations</span>
+            </div>
+          </div>
+
+      <div class="menu-title">Main Menu</div>
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html"><span class="icon">&#128202;</span><span class="menu-text">Dashboard</span></a></li>
+        <li><a href="appointments.html"><span class="icon">&#128197;</span><span class="menu-text">Appointments</span></a></li>
+        <li><a href="patient.html" class="active"><span class="icon">&#129658;</span><span class="menu-text">Patient Queue</span></a></li>
+        <li><a href="doctor.html"><span class="icon">&#128104;&#8205;&#9877;&#65039;</span><span class="menu-text">Doctors On Duty</span></a></li>
+        <li><a href="medicalrecords.html"><span class="icon">&#128203;</span><span class="menu-text">Medical Records</span></a></li>
+      </ul>
+
+      <div class="menu-title">Operations</div>
+      <ul class="sidebar-menu">
+        <li><a href="stock.html"><span class="icon">&#128138;</span><span class="menu-text">Pharmacy &amp; Stock</span></a></li>
+        <li><a href="billing.html"><span class="icon">&#128179;</span><span class="menu-text">Billing &amp; HMO</span></a></li>
+        <li><a href="clinicreports.html"><span class="icon">&#128200;</span><span class="menu-text">Clinic Reports</span></a></li>
+        <li><a href="settings.html"><span class="icon">&#9881;</span><span class="menu-text">Settings</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main" id="mainContent">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggleBtn" type="button" aria-label="Toggle Sidebar">&#9776;</button>
+          <div class="page-title">
+            <h1>Patient Queue</h1>
+            <p>Live waiting line &bull; Calapan City Branch</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="notification" id="notifBtn" title="Queue Alerts">
+            &#128276;
+            <span class="notification-badge" id="queueBadge">3</span>
+          </div>
+
+          <div class="user-dropdown">
+            <button class="user-profile-btn" id="profileBtn" type="button">
+              <div class="user">
+                <div class="user-avatar">KA</div>
+                <div class="user-info">
+                  <strong>King Arvie Binay</strong>
+                  <small>Clinic Administrator</small>
+                </div>
+              </div>
+              <span class="dropdown-arrow">&#9662;</span>
+            </button>
+
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar">KA</div>
+                <div>
+                  <strong>King Arvie Binay</strong>
+                  <small>admin@kingsclinic.ph</small>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="#profile" class="dropdown-item">
+                <span>&#128100;</span>
+                <div>
+                  <strong>My Profile</strong>
+                  <small>Account &amp; role details</small>
+                </div>
+              </a>
+              <a href="#settings" class="dropdown-item">
+                <span>&#9881;</span>
+                <div>
+                  <strong>Clinic Preferences</strong>
+                  <small>Hours, HMO &amp; queue rules</small>
+                </div>
+              </a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item logout-item" id="openLogoutModal" type="button">
+                <span>&#128682;</span>
+                <div>
+                  <strong>Sign Out</strong>
+                  <small>End current clinic session</small>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <main class="content">
+        <div class="welcome">
+          <h2>Live Patient Queue</h2>
+          <p>Call waiting patients into consultation rooms and track active visits.</p>
+        </div>
+
+        <!-- QUEUE STATS -->
+        <section class="stats">
+          <div class="stat-card">
+            <div>
+              <h4>Now Serving</h4>
+              <h2 id="nowServingNum">Q-014</h2>
+              <div class="stat-change positive">Room 1 • Consultation</div>
+            </div>
+            <div class="stat-icon blue">&#129489;&#8205;&#9877;&#65039;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>Waiting in Line</h4>
+              <h2 id="waitingCount">3</h2>
+              <div class="stat-change positive">Est. ~18 min wait</div>
+            </div>
+            <div class="stat-icon orange">&#9203;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>In Consultation</h4>
+              <h2 id="activeCount">1</h2>
+              <div class="stat-change positive">Active visit</div>
+            </div>
+            <div class="stat-icon brown">&#128203;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>Served Today</h4>
+              <h2 id="servedCount">19</h2>
+              <div class="stat-change positive">Smooth flow</div>
+            </div>
+            <div class="stat-icon green">&#10004;</div>
+          </div>
+        </section>
+
+        <!-- QUEUE TABLE CARD -->
+        <section class="card table-card">
+          <div class="card-header">
+            <h3>Queue Lineup</h3>
+            <button class="btn-primary-queue" id="addQueueBtn" type="button">+ Issue Queue Ticket</button>
+          </div>
+
+          <div class="queue-toolbar">
+            <div class="queue-filters">
+              <input
+                type="text"
+                id="queueSearch"
+                class="queue-input"
+                placeholder="Search ticket or patient..."
+              />
+              <select id="queueStatusFilter" class="queue-select">
+                <option value="all">All Statuses</option>
+                <option value="pending">Waiting</option>
+                <option value="preparing">In Consultation</option>
+                <option value="completed">Done</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Ticket #</th>
+                  <th>Patient Name</th>
+                  <th>Visit Type</th>
+                  <th>Room / Desk</th>
+                  <th>Check-In</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="queueBody">
+                <tr data-ticket="Q-014" data-status="preparing">
+                  <td><strong>Q-014</strong></td>
+                  <td>Clarissa Mercado</td>
+                  <td>General Checkup</td>
+                  <td>Room 1</td>
+                  <td>08:15 AM</td>
+                  <td><span class="status preparing">In Consultation</span></td>
+                  <td>
+                    <div class="queue-actions-cell">
+                      <button class="btn-queue-action done-btn" type="button">Mark Done</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-ticket="Q-015" data-status="pending">
+                  <td><strong>Q-015</strong></td>
+                  <td>Daniel Ramos</td>
+                  <td>Follow-Up</td>
+                  <td>Room 1</td>
+                  <td>08:25 AM</td>
+                  <td><span class="status pending">Waiting</span></td>
+                  <td>
+                    <div class="queue-actions-cell">
+                      <button class="btn-queue-action serve-btn" type="button">Serve</button>
+                      <button class="btn-queue-action done-btn" type="button">Mark Done</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-ticket="Q-016" data-status="pending">
+                  <td><strong>Q-016</strong></td>
+                  <td>Hannah Bautista</td>
+                  <td>Lab / Vitallns</td>
+                  <td>Triage Desk</td>
+                  <td>08:35 AM</td>
+                  <td><span class="status pending">Waiting</span></td>
+                  <td>
+                    <div class="queue-actions-cell">
+                      <button class="btn-queue-action serve-btn" type="button">Serve</button>
+                      <button class="btn-queue-action done-btn" type="button">Mark Done</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-ticket="Q-017" data-status="pending">
+                  <td><strong>Q-017</strong></td>
+                  <td>Rafael Navarro</td>
+                  <td>Medical Certificate</td>
+                  <td>Room 2</td>
+                  <td>08:42 AM</td>
+                  <td><span class="status pending">Waiting</span></td>
+                  <td>
+                    <div class="queue-actions-cell">
+                      <button class="btn-queue-action serve-btn" type="button">Serve</button>
+                      <button class="btn-queue-action done-btn" type="button">Mark Done</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- LOGOUT MODAL -->
+  <div class="logout-modal-overlay" id="logoutModal">
+    <div class="logout-modal">
+      <div class="logout-modal-icon">&#128682;</div>
+      <h2>Sign Out</h2>
+      <p>Are you sure you want to end your current clinic session?</p>
+      <div class="logout-modal-actions">
+        <button class="logout-cancel" id="cancelLogout" type="button">Cancel</button>
+        <button class="logout-confirm" id="confirmLogout" type="button">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.getElementById("mainContent");
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const profileBtn = document.getElementById("profileBtn");
+    const profileDropdown = document.getElementById("profileDropdown");
+    const logoutModal = document.getElementById("logoutModal");
+    const openLogoutModal = document.getElementById("openLogoutModal");
+    const cancelLogout = document.getElementById("cancelLogout");
+    const confirmLogout = document.getElementById("confirmLogout");
+    const queueSearch = document.getElementById("queueSearch");
+    const queueStatusFilter = document.getElementById("queueStatusFilter");
+    const queueBody = document.getElementById("queueBody");
+    const addQueueBtn = document.getElementById("addQueueBtn");
+
+    const nowServingNum = document.getElementById("nowServingNum");
+    const waitingCountEl = document.getElementById("waitingCount");
+    const activeCountEl = document.getElementById("activeCount");
+    const servedCountEl = document.getElementById("servedCount");
+    const queueBadge = document.getElementById("queueBadge");
+
+    let servedTotal = 19;
+    let nextTicketNum = 18;
+
+    function updateQueueStats() {
+      const rows = queueBody.querySelectorAll("tr");
+      let waiting = 0;
+      let active = 0;
+      let currentServing = "—";
+
+      rows.forEach((row) => {
+        const st = row.getAttribute("data-status");
+        if (st === "pending") waiting++;
+        if (st === "preparing") {
+          active++;
+          if (currentServing === "—") {
+            currentServing = row.getAttribute("data-ticket");
+          }
+        }
+      });
+
+      waitingCountEl.textContent = waiting;
+      activeCountEl.textContent = active;
+      servedCountEl.textContent = servedTotal;
+      queueBadge.textContent = waiting;
+      nowServingNum.textContent = currentServing;
+    }
+
+    menuToggleBtn.addEventListener("click", () => {
+      if (window.innerWidth <= 768) {
+        sidebar.classList.toggle("open");
+      } else {
+        sidebar.classList.toggle("collapsed");
+        mainContent.classList.toggle("sidebar-collapsed");
+      }
+    });
+
+    profileBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      profileDropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", () => {
+      profileDropdown.classList.remove("show");
+    });
+
+    openLogoutModal.addEventListener("click", () => {
+      profileDropdown.classList.remove("show");
+      logoutModal.classList.add("show");
+    });
+
+    cancelLogout.addEventListener("click", () => {
+      logoutModal.classList.remove("show");
+    });
+
+    confirmLogout.addEventListener("click", () => {
+      logoutModal.classList.remove("show");
+    });
+
+    function applyQueueFilters() {
+      const term = queueSearch.value.toLowerCase().trim();
+      const status = queueStatusFilter.value;
+      queueBody.querySelectorAll("tr").forEach((row) => {
+        const matchesText = row.textContent.toLowerCase().includes(term);
+        const matchesStatus = status === "all" || row.getAttribute("data-status") === status;
+        row.style.display = matchesText && matchesStatus ? "" : "none";
+      });
+    }
+
+    queueSearch.addEventListener("input", applyQueueFilters);
+    queueStatusFilter.addEventListener("change", applyQueueFilters);
+
+    queueBody.addEventListener("click", (e) => {
+      const row = e.target.closest("tr");
+      if (!row) return;
+      const badge = row.querySelector(".status");
+      const actionsCell = row.querySelector(".queue-actions-cell");
+
+      if (e.target.classList.contains("serve-btn")) {
+        row.setAttribute("data-status", "preparing");
+        badge.className = "status preparing";
+        badge.textContent = "In Consultation";
+        actionsCell.innerHTML = `<button class="btn-queue-action done-btn" type="button">Mark Done</button>`;
+        updateQueueStats();
+      } else if (e.target.classList.contains("done-btn")) {
+        row.setAttribute("data-status", "completed");
+        badge.className = "status completed";
+        badge.textContent = "Done";
+        actionsCell.innerHTML = `<button class="btn-queue-action" type="button" disabled>Done</button>`;
+        servedTotal++;
+        updateQueueStats();
+      }
+    });
+
+    addQueueBtn.addEventListener("click", () => {
+      const code = `Q-${String(nextTicketNum++).padStart(3, "0")}`;
+      const tr = document.createElement("tr");
+      tr.setAttribute("data-ticket", code);
+      tr.setAttribute("data-status", "pending");
+      tr.innerHTML = `
+        <td><strong>${code}</strong></td>
+        <td>Walk-In Patient</td>
+        <td>General Checkup</td>
+        <td>Room 1</td>
+        <td>Just now</td>
+        <td><span class="status pending">Waiting</span></td>
+        <td>
+          <div class="queue-actions-cell">
+            <button class="btn-queue-action serve-btn" type="button">Serve</button>
+            <button class="btn-queue-action done-btn" type="button">Mark Done</button>
+          </div>
+        </td>
+      `;
+      queueBody.appendChild(tr);
+      updateQueueStats();
+      applyQueueFilters();
+    });
+
+    updateQueueStats();
+  </script>
+</body>
+</html>

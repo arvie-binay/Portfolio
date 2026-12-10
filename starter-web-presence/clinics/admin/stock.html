@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>King's BizOps Solutions</title>
+<link rel="icon" type="image/png" href="../../../image/Logo.png">
+  <link rel="stylesheet" href="css/stock.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+        <div class="logo-icon">&#129489;&#8205;&#9877;&#65039;</div>
+        <div>
+          <h2>King's Clinic</h2>
+          <span>Calapan Branch</span>
+        </div>
+      </div>
+
+      <div class="menu-title">Main Menu</div>
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html"><span class="icon">&#128202;</span><span class="menu-text">Dashboard</span></a></li>
+        <li><a href="appointments.html"><span class="icon">&#128197;</span><span class="menu-text">Appointments</span></a></li>
+        <li><a href="patient.html"><span class="icon">&#129658;</span><span class="menu-text">Patient Queue</span></a></li>
+        <li><a href="doctor.html"><span class="icon">&#128104;&#8205;&#9877;&#65039;</span><span class="menu-text">Doctors On Duty</span></a></li>
+        <li><a href="medicalrecords.html"><span class="icon">&#128203;</span><span class="menu-text">Medical Records</span></a></li>
+      </ul>
+
+      <div class="menu-title">Operations</div>
+      <ul class="sidebar-menu">
+        <li><a href="stock.html" class="active"><span class="icon">&#128138;</span><span class="menu-text">Pharmacy &amp; Stock</span></a></li>
+        <li><a href="billing.html"><span class="icon">&#128179;</span><span class="menu-text">Billing &amp; HMO</span></a></li>
+        <li><a href="clinicreports.html"><span class="icon">&#128200;</span><span class="menu-text">Clinic Reports</span></a></li>
+        <li><a href="settings.html"><span class="icon">&#9881;</span><span class="menu-text">Settings</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main" id="mainContent">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggleBtn" type="button" aria-label="Toggle Sidebar">&#9776;</button>
+          <div class="page-title">
+            <h1>Pharmacy Stock</h1>
+            <p>Medications, supplies &amp; reorder levels &bull; Calapan City Branch</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="notification" id="notifBtn" title="Low Stock Alerts">
+            &#128276;
+            <span class="notification-badge" id="lowStockBadge">2</span>
+          </div>
+
+          <div class="user-dropdown">
+            <button class="user-profile-btn" id="profileBtn" type="button">
+              <div class="user">
+                <div class="user-avatar">KA</div>
+                <div class="user-info">
+                  <strong>King Arvie Binay</strong>
+                  <small>Clinic Administrator</small>
+                </div>
+              </div>
+              <span class="dropdown-arrow">&#9662;</span>
+            </button>
+
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar">KA</div>
+                <div>
+                  <strong>King Arvie Binay</strong>
+                  <small>admin@kingsclinic.ph</small>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="#profile" class="dropdown-item">
+                <span>&#128100;</span>
+                <div>
+                  <strong>My Profile</strong>
+                  <small>Account &amp; role details</small>
+                </div>
+              </a>
+              <a href="#settings" class="dropdown-item">
+                <span>&#9881;</span>
+                <div>
+                  <strong>Clinic Preferences</strong>
+                  <small>Hours, HMO &amp; queue rules</small>
+                </div>
+              </a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item logout-item" id="openLogoutModal" type="button">
+                <span>&#128682;</span>
+                <div>
+                  <strong>Sign Out</strong>
+                  <small>End current clinic session</small>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <main class="content">
+        <div class="welcome">
+          <h2>Pharmacy Inventory &amp; Stock</h2>
+          <p>Track medicine quantities, dispense units, and restock items running below par.</p>
+        </div>
+
+        <!-- STOCK STATS -->
+        <section class="stats">
+          <div class="stat-card">
+            <div>
+              <h4>Tracked SKUs</h4>
+              <h2 id="totalSkuCount">6</h2>
+              <div class="stat-change positive">Active dispensary items</div>
+            </div>
+            <div class="stat-icon blue">&#128138;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>In Stock</h4>
+              <h2 id="inStockCount">4</h2>
+              <div class="stat-change positive">Above reorder threshold</div>
+            </div>
+            <div class="stat-icon green">&#10004;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>Low Stock</h4>
+              <h2 id="lowStockCount">2</h2>
+              <div class="stat-change negative">Needs restock soon</div>
+            </div>
+            <div class="stat-icon orange">&#9888;&#65039;</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <h4>Total Units</h4>
+              <h2 id="totalUnitsCount">540</h2>
+              <div class="stat-change positive">Across all shelves</div>
+            </div>
+            <div class="stat-icon brown">&#128230;</div>
+          </div>
+        </section>
+
+        <!-- INVENTORY TABLE CARD -->
+        <section class="card table-card">
+          <div class="card-header">
+            <h3>Medicine &amp; Supply Stock</h3>
+          </div>
+
+          <div class="stock-toolbar">
+            <div class="stock-filters">
+              <input
+                type="text"
+                id="stockSearch"
+                class="stock-input"
+                placeholder="Search item code, medicine, or category..."
+              />
+              <select id="stockStatusFilter" class="stock-select">
+                <option value="all">All Stock Levels</option>
+                <option value="in-stock">In Stock</option>
+                <option value="low-stock">Low Stock</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="orders-table" id="stockTable">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Item Name</th>
+                  <th>Category</th>
+                  <th>Unit Price</th>
+                  <th>Quantity</th>
+                  <th>Reorder At</th>
+                  <th>Status</th>
+                  <th>Adjust</th>
+                </tr>
+              </thead>
+              <tbody id="stockBody">
+                <tr data-qty="140" data-reorder="30">
+                  <td><span class="item-code">MED-101</span></td>
+                  <td><strong>Paracetamol 500mg Tablet</strong></td>
+                  <td>Analgesic / Antipyretic</td>
+                  <td>&#8369;6.00</td>
+                  <td><span class="stock-qty">140</span> units</td>
+                  <td>30 units</td>
+                  <td><span class="status completed">In Stock</span></td>
+                  <td>
+                    <div class="stock-actions-cell">
+                      <button class="btn-stock dispense-btn" type="button">-10</button>
+                      <button class="btn-stock restock restock-btn" type="button">+25</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-qty="18" data-reorder="25">
+                  <td><span class="item-code">MED-102</span></td>
+                  <td><strong>Amoxicillin 500mg Capsule</strong></td>
+                  <td>Antibiotic</td>
+                  <td>&#8369;14.00</td>
+                  <td><span class="stock-qty">18</span> units</td>
+                  <td>25 units</td>
+                  <td><span class="status lowstock">Low Stock</span></td>
+                  <td>
+                    <div class="stock-actions-cell">
+                      <button class="btn-stock dispense-btn" type="button">-5</button>
+                      <button class="btn-stock restock restock-btn" type="button">+30</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-qty="95" data-reorder="20">
+                  <td><span class="item-code">MED-103</span></td>
+                  <td><strong>Losartan 50mg Tablet</strong></td>
+                  <td>Antihypertensive</td>
+                  <td>&#8369;12.00</td>
+                  <td><span class="stock-qty">95</span> units</td>
+                  <td>20 units</td>
+                  <td><span class="status completed">In Stock</span></td>
+                  <td>
+                    <div class="stock-actions-cell">
+                      <button class="btn-stock dispense-btn" type="button">-10</button>
+                      <button class="btn-stock restock restock-btn" type="button">+25</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-qty="12" data-reorder="20">
+                  <td><span class="item-code">MED-104</span></td>
+                  <td><strong>Cetirizine 10mg Tablet</strong></td>
+                  <td>Antihistamine</td>
+                  <td>&#8369;8.00</td>
+                  <td><span class="stock-qty">12</span> units</td>
+                  <td>20 units</td>
+                  <td><span class="status lowstock">Low Stock</span></td>
+                  <td>
+                    <div class="stock-actions-cell">
+                      <button class="btn-stock dispense-btn" type="button">-5</button>
+                      <button class="btn-stock restock restock-btn" type="button">+30</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-qty="185" data-reorder="40">
+                  <td><span class="item-code">SUP-201</span></td>
+                  <td><strong>Sterile Gauze Pads (Pack)</strong></td>
+                  <td>Wound Care</td>
+                  <td>&#8369;35.00</td>
+                  <td><span class="stock-qty">185</span> packs</td>
+                  <td>40 packs</td>
+                  <td><span class="status completed">In Stock</span></td>
+                  <td>
+                    <div class="stock-actions-cell">
+                      <button class="btn-stock dispense-btn" type="button">-10</button>
+                      <button class="btn-stock restock restock-btn" type="button">+25</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-qty="90" data-reorder="25">
+                  <td><span class="item-code">SUP-202</span></td>
+                  <td><strong>70% Isopropyl Alcohol (500mL)</strong></td>
+                  <td>Antiseptic</td>
+                  <td>&#8369;85.00</td>
+                  <td><span class="stock-qty">90</span> bottles</td>
+                  <td>25 bottles</td>
+                  <td><span class="status completed">In Stock</span></td>
+                  <td>
+                    <div class="stock-actions-cell">
+                      <button class="btn-stock dispense-btn" type="button">-10</button>
+                      <button class="btn-stock restock restock-btn" type="button">+20</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- LOGOUT MODAL -->
+  <div class="logout-modal-overlay" id="logoutModal">
+    <div class="logout-modal">
+      <div class="logout-modal-icon">&#128682;</div>
+      <h2>Sign Out</h2>
+      <p>Are you sure you want to end your current clinic session?</p>
+      <div class="logout-modal-actions">
+        <button class="logout-cancel" id="cancelLogout" type="button">Cancel</button>
+        <button class="logout-confirm" id="confirmLogout" type="button">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.getElementById("mainContent");
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const profileBtn = document.getElementById("profileBtn");
+    const profileDropdown = document.getElementById("profileDropdown");
+    const logoutModal = document.getElementById("logoutModal");
+    const openLogoutModal = document.getElementById("openLogoutModal");
+    const cancelLogout = document.getElementById("cancelLogout");
+    const confirmLogout = document.getElementById("confirmLogout");
+    const stockSearch = document.getElementById("stockSearch");
+    const stockStatusFilter = document.getElementById("stockStatusFilter");
+    const stockBody = document.getElementById("stockBody");
+
+    const totalSkuCountEl = document.getElementById("totalSkuCount");
+    const inStockCountEl = document.getElementById("inStockCount");
+    const lowStockCountEl = document.getElementById("lowStockCount");
+    const totalUnitsCountEl = document.getElementById("totalUnitsCount");
+    const lowStockBadge = document.getElementById("lowStockBadge");
+
+    menuToggleBtn.addEventListener("click", () => {
+      if (window.innerWidth <= 768) {
+        sidebar.classList.toggle("open");
+      } else {
+        sidebar.classList.toggle("collapsed");
+        mainContent.classList.toggle("sidebar-collapsed");
+      }
+    });
+
+    profileBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      profileDropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", () => {
+      profileDropdown.classList.remove("show");
+    });
+
+    openLogoutModal.addEventListener("click", () => {
+      profileDropdown.classList.remove("show");
+      logoutModal.classList.add("show");
+    });
+
+    cancelLogout.addEventListener("click", () => {
+      logoutModal.classList.remove("show");
+    });
+
+    confirmLogout.addEventListener("click", () => {
+      logoutModal.classList.remove("show");
+    });
+
+    function syncStockRows() {
+      const rows = stockBody.querySelectorAll("tr");
+      let inStock = 0;
+      let lowStock = 0;
+      let totalUnits = 0;
+
+      rows.forEach((row) => {
+        const qty = Number(row.getAttribute("data-qty")) || 0;
+        const reorder = Number(row.getAttribute("data-reorder")) || 0;
+        const isLow = qty <= reorder;
+
+        row.querySelector(".stock-qty").textContent = qty;
+        const badge = row.querySelector(".status");
+
+        if (isLow) {
+          lowStock++;
+          row.setAttribute("data-level", "low-stock");
+          badge.className = "status lowstock";
+          badge.textContent = "Low Stock";
+        } else {
+          inStock++;
+          row.setAttribute("data-level", "in-stock");
+          badge.className = "status completed";
+          badge.textContent = "In Stock";
+        }
+
+        totalUnits += qty;
+      });
+
+      totalSkuCountEl.textContent = rows.length;
+      inStockCountEl.textContent = inStock;
+      lowStockCountEl.textContent = lowStock;
+      totalUnitsCountEl.textContent = totalUnits.toLocaleString();
+      lowStockBadge.textContent = lowStock;
+    }
+
+    function filterStock() {
+      const term = stockSearch.value.toLowerCase().trim();
+      const level = stockStatusFilter.value;
+
+      stockBody.querySelectorAll("tr").forEach((row) => {
+        const matchesText = row.textContent.toLowerCase().includes(term);
+        const matchesLevel = level === "all" || row.getAttribute("data-level") === level;
+        row.style.display = matchesText && matchesLevel ? "" : "none";
+      });
+    }
+
+    stockBody.addEventListener("click", (e) => {
+      const row = e.target.closest("tr");
+      if (!row) return;
+      let qty = Number(row.getAttribute("data-qty")) || 0;
+
+      if (e.target.classList.contains("dispense-btn")) {
+        const delta = Number(e.target.textContent); // negative value e.g. -10
+        qty = Math.max(0, qty + delta);
+        row.setAttribute("data-qty", qty);
+        syncStockRows();
+        filterStock();
+      } else if (e.target.classList.contains("restock-btn")) {
+        const delta = Number(e.target.textContent); // positive value e.g. +25
+        qty = qty + delta;
+        row.setAttribute("data-qty", qty);
+        syncStockRows();
+        filterStock();
+      }
+    });
+
+    stockSearch.addEventListener("input", filterStock);
+    stockStatusFilter.addEventListener("change", filterStock);
+
+    syncStockRows();
+    filterStock();
+  </script>
+</body>
+</html>
