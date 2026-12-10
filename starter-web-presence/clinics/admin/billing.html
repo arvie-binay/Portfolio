@@ -278,7 +278,7 @@
         <div class="topbar-right">
           <div class="notification" id="notifBtn" title="Pending HMO Approvals">
             &#128276;
-            <span class="notification-badge" id="hmoPendingBadge">2</span>
+            <span class="notification-badge" id="hmoPendingBadge">4</span>
           </div>
 
           <div class="user-dropdown">
@@ -302,14 +302,8 @@
                 </div>
               </div>
               <div class="dropdown-divider"></div>
-              <a href="#profile" class="dropdown-item">
-                <span>&#128100;</span>
-                <div>
-                  <strong>My Profile</strong>
-                  <small>Account &amp; role details</small>
-                </div>
-              </a>
-              <a href="#settings" class="dropdown-item">
+             
+              <a href="settings.html" class="dropdown-item">
                 <span>&#9881;</span>
                 <div>
                   <strong>Clinic Preferences</strong>
@@ -684,11 +678,18 @@
       window.location.href = 'login.html';
     });
 
-    function syncLoaCounts() {
-      const pending = billingBody.querySelectorAll('tr[data-status="preparing"]').length;
-      pendingLoaCount.textContent = pending;
-      hmoPendingBadge.textContent = pending;
-    }
+    const initialBadgeValue = parseInt(hmoPendingBadge.textContent.trim(), 10);
+if (!Number.isNaN(initialBadgeValue)) {
+  hmoPendingBadge.textContent = initialBadgeValue;
+}
+
+function syncLoaCounts(updateBadge = false) {
+  const pending = billingBody.querySelectorAll('tr[data-status="preparing"]').length;
+  pendingLoaCount.textContent = pending;
+  if (updateBadge) {
+    hmoPendingBadge.textContent = pending;
+  }
+}
 
     function filterBilling() {
       const term = billingSearch.value.toLowerCase().trim();
@@ -787,14 +788,15 @@
       const badge = row.querySelector(".status");
 
       if (e.target.classList.contains("approve-btn")) {
-        row.setAttribute("data-status", "completed");
-        badge.className = "status completed";
-        badge.textContent = "LOA Approved";
-        e.target.textContent = "Verified";
-        e.target.disabled = true;
-        syncLoaCounts();
-        filterBilling();
-      } else if (e.target.classList.contains("settle-btn")) {
+      row.setAttribute("data-status", "completed");
+      badge.className = "status completed";
+      badge.textContent = "LOA Approved";
+      e.target.textContent = "Verified";
+      e.target.disabled = true;
+      syncLoaCounts(true);
+      filterBilling();
+    }
+      else if (e.target.classList.contains("settle-btn")) {
         row.setAttribute("data-status", "completed");
         badge.className = "status completed";
         badge.textContent = "Paid";

@@ -56,7 +56,7 @@
         <div class="topbar-right">
           <div class="notification" id="notifBtn" title="Low Stock Alerts">
             &#128276;
-            <span class="notification-badge" id="lowStockBadge">2</span>
+            <span class="notification-badge" id="lowStockBadge">4</span>
           </div>
 
           <div class="user-dropdown">
@@ -80,14 +80,8 @@
                 </div>
               </div>
               <div class="dropdown-divider"></div>
-              <a href="#profile" class="dropdown-item">
-                <span>&#128100;</span>
-                <div>
-                  <strong>My Profile</strong>
-                  <small>Account &amp; role details</small>
-                </div>
-              </a>
-              <a href="#settings" class="dropdown-item">
+             
+              <a href="settings.html" class="dropdown-item">
                 <span>&#9881;</span>
                 <div>
                   <strong>Clinic Preferences</strong>
@@ -352,7 +346,12 @@
       window.location.href = 'login.html';
     });
 
-    function syncStockRows() {
+    const initialLowStockBadge = parseInt(lowStockBadge.textContent.trim(), 10);
+    if (!Number.isNaN(initialLowStockBadge)) {
+      lowStockBadge.textContent = initialLowStockBadge;
+    }
+
+    function syncStockRows(updateBadge = false) {
       const rows = stockBody.querySelectorAll("tr");
       let inStock = 0;
       let lowStock = 0;
@@ -385,7 +384,9 @@
       inStockCountEl.textContent = inStock;
       lowStockCountEl.textContent = lowStock;
       totalUnitsCountEl.textContent = totalUnits.toLocaleString();
-      lowStockBadge.textContent = lowStock;
+      if (updateBadge) {
+        lowStockBadge.textContent = lowStock;
+      }
     }
 
     function filterStock() {
@@ -408,13 +409,13 @@
         const delta = Number(e.target.textContent); // negative value e.g. -10
         qty = Math.max(0, qty + delta);
         row.setAttribute("data-qty", qty);
-        syncStockRows();
+        syncStockRows(true);
         filterStock();
       } else if (e.target.classList.contains("restock-btn")) {
         const delta = Number(e.target.textContent); // positive value e.g. +25
         qty = qty + delta;
         row.setAttribute("data-qty", qty);
-        syncStockRows();
+        syncStockRows(true);
         filterStock();
       }
     });
@@ -422,7 +423,7 @@
     stockSearch.addEventListener("input", filterStock);
     stockStatusFilter.addEventListener("change", filterStock);
 
-    syncStockRows();
+    syncStockRows(false);
     filterStock();
   </script>
 </body>
