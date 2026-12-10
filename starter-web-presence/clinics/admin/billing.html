@@ -167,67 +167,74 @@
     }
 
     @media print {
-  @page {
-    size: auto;
-    margin: 10mm;
-  }
+      @page {
+        size: auto;
+        margin: 10mm;
+      }
 
-  html,
-  body {
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible !important;
-    background: #ffffff !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
+      html,
+      body {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
 
-  body > :not(#receiptModal) {
-    display: none !important;
-  }
+      body > :not(#receiptModal) {
+        visibility: hidden !important;
+      }
 
-  #receiptModal,
-  #receiptModal.show {
-    display: block !important;
-    position: static !important;
-    inset: auto !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible !important;
-    background: #ffffff !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
+      #receiptModal,
+      #receiptModal.show {
+        display: block !important;
+        visibility: visible !important;
+        position: static !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
 
-  #receiptModal .receipt-modal {
-    position: static !important;
-    width: 100% !important;
-    max-width: 380px !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
-    border: none !important;
-    box-shadow: none !important;
-    animation: none !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+      #receiptModal .receipt-modal {
+        visibility: visible !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 380px !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        animation: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
 
-  #receiptModal .receipt-paper {
-    background: #ffffff !important;
-    border: 1px dashed #000000 !important;
-    border-radius: 6px !important;
-    padding: 12px !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+      #receiptModal .receipt-paper {
+        visibility: visible !important;
+        background: #ffffff !important;
+        border: 1px dashed #000000 !important;
+        border-radius: 6px !important;
+        padding: 12px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
 
-  #receiptModal .receipt-modal-header,
-  #receiptModal .receipt-modal-actions,
-  #receiptModal .receipt-feedback {
-    display: none !important;
-  }
-}
+      #receiptModal .receipt-paper * {
+        visibility: visible !important;
+      }
+
+      #receiptModal .receipt-modal-header,
+      #receiptModal .receipt-modal-actions,
+      #receiptModal .receipt-feedback {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -357,7 +364,7 @@
                 </div>
               </div>
               <div class="dropdown-divider"></div>
-             
+
               <a href="settings.html" class="dropdown-item">
                 <span>&#9881;</span>
                 <div>
@@ -680,7 +687,7 @@
     const billingStatusFilter = document.getElementById("billingStatusFilter");
     const billingBody = document.getElementById("billingBody");
     const pendingLoaCount = document.getElementById("pendingLoaCount");
-    const hmoPendingBadge = document.getElementById("hmoPendingBadge");
+    const hmoPendingBadge = document.getElementById("hmoPendingBadge") || document.getElementById("lowStockBadge");
 
     const receiptModal = document.getElementById("receiptModal");
     const closeReceiptModalBtn = document.getElementById("closeReceiptModalBtn");
@@ -733,18 +740,18 @@
       window.location.href = 'login.html';
     });
 
-    const initialBadgeValue = parseInt(hmoPendingBadge.textContent.trim(), 10);
-if (!Number.isNaN(initialBadgeValue)) {
-  hmoPendingBadge.textContent = initialBadgeValue;
-}
+    const initialBadgeValue = hmoPendingBadge ? parseInt(hmoPendingBadge.textContent.trim(), 10) : NaN;
+    if (hmoPendingBadge && !Number.isNaN(initialBadgeValue)) {
+      hmoPendingBadge.textContent = initialBadgeValue;
+    }
 
-function syncLoaCounts(updateBadge = false) {
-  const pending = billingBody.querySelectorAll('tr[data-status="preparing"]').length;
-  pendingLoaCount.textContent = pending;
-  if (updateBadge) {
-    hmoPendingBadge.textContent = pending;
-  }
-}
+    function syncLoaCounts(updateBadge = false) {
+      const pending = billingBody.querySelectorAll('tr[data-status="preparing"]').length;
+      if (pendingLoaCount) pendingLoaCount.textContent = pending;
+      if (updateBadge && hmoPendingBadge) {
+        hmoPendingBadge.textContent = pending;
+      }
+    }
 
     function filterBilling() {
       const term = billingSearch.value.toLowerCase().trim();
@@ -825,7 +832,11 @@ function syncLoaCounts(updateBadge = false) {
     });
 
     printReceiptBtn.addEventListener("click", () => {
-      window.print();
+      try {
+        window.print();
+      } catch {
+        receiptFeedback.textContent = "Printing is not supported in this browser view. Use Copy Summary instead.";
+      }
     });
 
     copyReceiptBtn.addEventListener("click", async () => {
@@ -843,15 +854,14 @@ function syncLoaCounts(updateBadge = false) {
       const badge = row.querySelector(".status");
 
       if (e.target.classList.contains("approve-btn")) {
-      row.setAttribute("data-status", "completed");
-      badge.className = "status completed";
-      badge.textContent = "LOA Approved";
-      e.target.textContent = "Verified";
-      e.target.disabled = true;
-      syncLoaCounts(true);
-      filterBilling();
-    }
-      else if (e.target.classList.contains("settle-btn")) {
+        row.setAttribute("data-status", "completed");
+        badge.className = "status completed";
+        badge.textContent = "LOA Approved";
+        e.target.textContent = "Verified";
+        e.target.disabled = true;
+        syncLoaCounts(true);
+        filterBilling();
+      } else if (e.target.classList.contains("settle-btn")) {
         row.setAttribute("data-status", "completed");
         badge.className = "status completed";
         badge.textContent = "Paid";
@@ -866,7 +876,7 @@ function syncLoaCounts(updateBadge = false) {
     billingSearch.addEventListener("input", filterBilling);
     billingStatusFilter.addEventListener("change", filterBilling);
 
-    syncLoaCounts();
+    syncLoaCounts(false);
   </script>
   <script src="js/notification.js"></script>
 </body>
