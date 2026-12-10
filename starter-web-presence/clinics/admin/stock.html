@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>King's BizOps Solutions</title>
-<link rel="icon" type="image/png" href="../../../image/Logo.png">
+  <link rel="icon" type="image/png" href="../../../image/Logo.png">
   <link rel="stylesheet" href="css/stock.css">
+  <link rel="stylesheet" href="css/notification.css">
 </head>
 <body>
   <div class="dashboard">
@@ -54,9 +55,63 @@
         </div>
 
         <div class="topbar-right">
-          <div class="notification" id="notifBtn" title="Low Stock Alerts">
-            &#128276;
-            <span class="notification-badge" id="lowStockBadge">4</span>
+          <div class="notif-anchor">
+            <div class="notification" id="notifBtn" title="Low Stock Alerts">
+              &#128276;
+              <span class="notification-badge" id="lowStockBadge">4</span>
+            </div>
+
+            <div class="notif-dropdown" id="notifDropdown" role="region" aria-label="Notifications">
+              <div class="notif-dropdown-header">
+                <div>
+                  <strong>Notifications</strong>
+                  <small id="notifSubtitle">4 unread alerts</small>
+                </div>
+                <button type="button" class="notif-mark-all" id="markAllReadBtn">Mark all read</button>
+              </div>
+
+              <div class="notif-list" id="notifList">
+                <div class="notif-item unread" data-read="false">
+                  <div class="notif-icon orange">&#9888;&#65039;</div>
+                  <div class="notif-body">
+                    <strong>Low Stock: Amoxicillin 500mg</strong>
+                    <small>18 units left (Reorder level: 25 units)</small>
+                    <span class="notif-time">10 mins ago</span>
+                  </div>
+                </div>
+
+                <div class="notif-item unread" data-read="false">
+                  <div class="notif-icon orange">&#9888;&#65039;</div>
+                  <div class="notif-body">
+                    <strong>Low Stock: Cetirizine 10mg</strong>
+                    <small>12 units left (Reorder level: 20 units)</small>
+                    <span class="notif-time">25 mins ago</span>
+                  </div>
+                </div>
+
+                <div class="notif-item unread" data-read="false">
+                  <div class="notif-icon blue">&#128197;</div>
+                  <div class="notif-body">
+                    <strong>New Appointment Booked</strong>
+                    <small>Juan Dela Cruz &bull; General Consultation</small>
+                    <span class="notif-time">42 mins ago</span>
+                  </div>
+                </div>
+
+                <div class="notif-item unread" data-read="false">
+                  <div class="notif-icon green">&#128179;</div>
+                  <div class="notif-body">
+                    <strong>Pending HMO LOA</strong>
+                    <small>Marco Villanueva &bull; Intellicare (LOA-IC-55190)</small>
+                    <span class="notif-time">1 hr ago</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="notif-dropdown-footer">
+                <a href="stock.html">View Stock &amp; Alerts</a>
+              </div>
+            </div>
           </div>
 
           <div class="user-dropdown">
@@ -80,7 +135,7 @@
                 </div>
               </div>
               <div class="dropdown-divider"></div>
-             
+
               <a href="settings.html" class="dropdown-item">
                 <span>&#9881;</span>
                 <div>
@@ -426,5 +481,6 @@
     syncStockRows(false);
     filterStock();
   </script>
+  <script src="js/notification.js"></script>
 </body>
 </html>
