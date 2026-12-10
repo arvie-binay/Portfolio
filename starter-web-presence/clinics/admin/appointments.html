@@ -6,6 +6,131 @@
   <title>King's BizOps Solutions</title>
   <link rel="icon" type="image/png" href="../../../image/Logo.png">
   <link rel="stylesheet" href="css/appointment.css">
+  <style>
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .booking-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 30, 54, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 4500;
+      padding: 20px;
+    }
+
+    .booking-modal-overlay.show {
+      display: flex;
+    }
+
+    .booking-modal {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid #d6e4f0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(9, 30, 54, 0.2);
+      animation: bookingModalAnim 0.2s ease;
+    }
+
+    @keyframes bookingModalAnim {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .booking-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e6eff7;
+      margin-bottom: 16px;
+    }
+
+    .booking-modal-header h3 {
+      font-size: 18px;
+      color: #0f3d6e;
+      margin: 0;
+    }
+
+    .booking-close-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: #f4f8fc;
+      color: #0f2942;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .booking-close-btn:hover {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .booking-field {
+      margin-bottom: 14px;
+    }
+
+    .booking-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0f2942;
+      margin-bottom: 6px;
+    }
+
+    .booking-field input,
+    .booking-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d6e4f0;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #0f2942;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .booking-field input:focus,
+    .booking-field select:focus {
+      border-color: #1565c0;
+    }
+
+    .booking-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .booking-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .booking-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="dashboard">
@@ -157,7 +282,10 @@
         <section class="card table-card">
           <div class="card-header">
             <h3>Today's Appointments</h3>
-            <button class="btn-clinic" id="quickAddBtn" type="button">+ New Walk-In</button>
+            <div class="header-actions">
+              <button class="btn-clinic" id="openBookModalBtn" type="button">+ Book Appointment</button>
+              <button class="btn-clinic-outline" id="quickAddBtn" type="button">+ New Walk-In</button>
+            </div>
           </div>
 
           <div class="filter-toolbar">
@@ -253,6 +381,75 @@
     </div>
   </div>
 
+  <!-- BOOK APPOINTMENT MODAL -->
+  <div class="booking-modal-overlay" id="bookAppointmentModal" aria-hidden="true">
+    <div class="booking-modal" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
+      <div class="booking-modal-header">
+        <h3 id="bookModalTitle">Book Appointment</h3>
+        <button class="booking-close-btn" id="closeBookModalBtn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="bookAppointmentForm">
+        <div class="booking-field">
+          <label for="patientNameInput">Patient Full Name</label>
+          <input
+            type="text"
+            id="patientNameInput"
+            name="patientName"
+            placeholder="e.g., Juan Dela Cruz"
+            required
+          />
+        </div>
+
+        <div class="booking-row-2">
+          <div class="booking-field">
+            <label for="serviceSelect">Service Type</label>
+            <select id="serviceSelect" name="service" required>
+              <option value="General Consultation">General Consultation</option>
+              <option value="Follow-Up Checkup">Follow-Up Checkup</option>
+              <option value="Lab & CBC Request">Lab &amp; CBC Request</option>
+              <option value="Medical Clearance">Medical Clearance</option>
+            </select>
+          </div>
+
+          <div class="booking-field">
+            <label for="doctorSelect">Doctor / Staff</label>
+            <select id="doctorSelect" name="doctor" required>
+              <option value="Dr. M. Santos">Dr. M. Santos</option>
+              <option value="Dr. J. Lim">Dr. J. Lim</option>
+              <option value="Dr. A. Cruz">Dr. A. Cruz</option>
+              <option value="R. Mendoza, RMT">R. Mendoza, RMT</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="booking-row-2">
+          <div class="booking-field">
+            <label for="appointmentDateInput">Date</label>
+            <input type="date" id="appointmentDateInput" name="date" value="2026-12-10" required />
+          </div>
+
+          <div class="booking-field">
+            <label for="appointmentTimeSelect">Time Slot</label>
+            <select id="appointmentTimeSelect" name="time" required>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="10:30 AM">10:30 AM</option>
+              <option value="11:00 AM">11:00 AM</option>
+              <option value="01:30 PM">01:30 PM</option>
+              <option value="02:00 PM">02:00 PM</option>
+              <option value="03:00 PM">03:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="booking-modal-actions">
+          <button type="button" class="btn-clinic-outline" id="cancelBookModalBtn">Cancel</button>
+          <button type="submit" class="btn-clinic">Confirm Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- LOGOUT MODAL -->
   <div class="logout-modal-overlay" id="logoutModal">
     <div class="logout-modal">
@@ -280,6 +477,37 @@
     const statusFilter = document.getElementById("statusFilter");
     const appointmentsBody = document.getElementById("appointmentsBody");
     const quickAddBtn = document.getElementById("quickAddBtn");
+
+    const openBookModalBtn = document.getElementById("openBookModalBtn");
+    const bookAppointmentModal = document.getElementById("bookAppointmentModal");
+    const closeBookModalBtn = document.getElementById("closeBookModalBtn");
+    const cancelBookModalBtn = document.getElementById("cancelBookModalBtn");
+    const bookAppointmentForm = document.getElementById("bookAppointmentForm");
+    const patientNameInput = document.getElementById("patientNameInput");
+
+    const totalCountEl = document.getElementById("totalCount");
+    const preparingCountEl = document.getElementById("preparingCount");
+    const completedCountEl = document.getElementById("completedCount");
+    const pendingCountEl = document.getElementById("pendingCount");
+
+    let totalToday = 24;
+    let preparingToday = 5;
+    let completedToday = 15;
+    let pendingToday = 4;
+    let queueCounter = 105;
+
+    function syncStats() {
+      totalCountEl.textContent = totalToday;
+      preparingCountEl.textContent = preparingToday;
+      completedCountEl.textContent = completedToday;
+      pendingCountEl.textContent = pendingToday;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
 
     menuToggleBtn.addEventListener("click", () => {
       if (window.innerWidth <= 768) {
@@ -312,6 +540,79 @@
       window.location.href = 'login.html';
     });
 
+    function openBookModal() {
+      bookAppointmentModal.classList.add("show");
+      bookAppointmentModal.setAttribute("aria-hidden", "false");
+      patientNameInput.focus();
+    }
+
+    function closeBookModal() {
+      bookAppointmentModal.classList.remove("show");
+      bookAppointmentModal.setAttribute("aria-hidden", "true");
+      bookAppointmentForm.reset();
+    }
+
+    openBookModalBtn.addEventListener("click", openBookModal);
+    closeBookModalBtn.addEventListener("click", closeBookModal);
+    cancelBookModalBtn.addEventListener("click", closeBookModal);
+
+    bookAppointmentModal.addEventListener("click", (e) => {
+      if (e.target === bookAppointmentModal) {
+        closeBookModal();
+      }
+    });
+
+    const bookingParams = new URLSearchParams(window.location.search);
+    if (bookingParams.get("book") === "1" || window.location.hash === "#book-appointment") {
+      openBookModal();
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && bookAppointmentModal.classList.contains("show")) {
+        closeBookModal();
+      }
+    });
+
+    function appendAppointmentRow({ patient, service, doctor, time }) {
+      const tr = document.createElement("tr");
+      tr.setAttribute("data-status", "pending");
+      tr.innerHTML = `
+        <td><strong>#A-${queueCounter++}</strong></td>
+        <td>${escapeHtml(patient)}</td>
+        <td>${escapeHtml(service)}</td>
+        <td>${escapeHtml(doctor)}</td>
+        <td>${escapeHtml(time)}</td>
+        <td><span class="status pending">Pending</span></td>
+        <td>
+          <div class="action-group">
+            <button class="btn-clinic-outline start-btn" type="button">Call In</button>
+            <button class="btn-clinic-outline complete-btn" type="button">Done</button>
+          </div>
+        </td>
+      `;
+      appointmentsBody.prepend(tr);
+      totalToday++;
+      pendingToday++;
+      syncStats();
+      filterRows();
+    }
+
+    bookAppointmentForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const patient = patientNameInput.value.trim();
+      const service = document.getElementById("serviceSelect").value;
+      const doctor = document.getElementById("doctorSelect").value;
+      const time = document.getElementById("appointmentTimeSelect").value;
+
+      if (!patient) return;
+
+      appendAppointmentRow({ patient, service, doctor, time });
+      closeBookModal();
+    });
+
     function filterRows() {
       const query = searchInput.value.toLowerCase().trim();
       const status = statusFilter.value;
@@ -332,41 +633,42 @@
     appointmentsBody.addEventListener("click", (e) => {
       const row = e.target.closest("tr");
       if (!row) return;
+      const prevStatus = row.getAttribute("data-status");
       const badge = row.querySelector(".status");
       const actions = row.querySelector(".action-group");
 
-      if (e.target.classList.contains("start-btn")) {
+      if (e.target.classList.contains("start-btn") && prevStatus !== "preparing") {
+        if (prevStatus === "pending") pendingToday = Math.max(0, pendingToday - 1);
+        if (prevStatus === "completed") completedToday = Math.max(0, completedToday - 1);
+        preparingToday++;
+
         row.setAttribute("data-status", "preparing");
         badge.className = "status preparing";
         badge.textContent = "In Session";
         actions.innerHTML = `<button class="btn-clinic-outline complete-btn" type="button">Done</button>`;
-      } else if (e.target.classList.contains("complete-btn")) {
+        syncStats();
+        filterRows();
+      } else if (e.target.classList.contains("complete-btn") && prevStatus !== "completed") {
+        if (prevStatus === "pending") pendingToday = Math.max(0, pendingToday - 1);
+        if (prevStatus === "preparing") preparingToday = Math.max(0, preparingToday - 1);
+        completedToday++;
+
         row.setAttribute("data-status", "completed");
         badge.className = "status completed";
         badge.textContent = "Completed";
         actions.innerHTML = `<button class="btn-clinic-outline" type="button" disabled>Completed</button>`;
+        syncStats();
+        filterRows();
       }
     });
 
-    let queueCounter = 105;
     quickAddBtn.addEventListener("click", () => {
-      const tr = document.createElement("tr");
-      tr.setAttribute("data-status", "pending");
-      tr.innerHTML = `
-        <td><strong>#A-${queueCounter++}</strong></td>
-        <td>Walk-In Patient</td>
-        <td>General Consultation</td>
-        <td>Dr. M. Santos</td>
-        <td>Now</td>
-        <td><span class="status pending">Pending</span></td>
-        <td>
-          <div class="action-group">
-            <button class="btn-clinic-outline start-btn" type="button">Call In</button>
-            <button class="btn-clinic-outline complete-btn" type="button">Done</button>
-          </div>
-        </td>
-      `;
-      appointmentsBody.prepend(tr);
+      appendAppointmentRow({
+        patient: "Walk-In Patient",
+        service: "General Consultation",
+        doctor: "Dr. M. Santos",
+        time: "Now"
+      });
     });
   </script>
 </body>
