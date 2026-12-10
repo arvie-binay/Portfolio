@@ -4,8 +4,230 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>King's BizOps Solutions</title>
-<link rel="icon" type="image/png" href="../../../image/Logo.png">
+  <link rel="icon" type="image/png" href="../../../image/Logo.png">
   <link rel="stylesheet" href="css/billing.css">
+  <style>
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .receipt-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 30, 54, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 4600;
+      padding: 20px;
+    }
+
+    .receipt-modal-overlay.show {
+      display: flex;
+    }
+
+    .receipt-modal {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid #d6e4f0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(9, 30, 54, 0.22);
+      animation: receiptModalAnim 0.2s ease;
+    }
+
+    @keyframes receiptModalAnim {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .receipt-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e6eff7;
+      margin-bottom: 16px;
+    }
+
+    .receipt-modal-header h3 {
+      font-size: 18px;
+      color: #0f3d6e;
+      margin: 0;
+    }
+
+    .receipt-close-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: #f4f8fc;
+      color: #0f2942;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .receipt-close-btn:hover {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .receipt-paper {
+      background: #f8fbfe;
+      border: 1px dashed #b8d0e8;
+      border-radius: 12px;
+      padding: 16px;
+      color: #0f2942;
+    }
+
+    .receipt-clinic-head {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #c8dcef;
+      margin-bottom: 12px;
+    }
+
+    .receipt-clinic-head strong {
+      display: block;
+      font-size: 16px;
+      color: #0f3d6e;
+    }
+
+    .receipt-clinic-head small {
+      display: block;
+      font-size: 11px;
+      color: #4a657d;
+      margin-top: 2px;
+    }
+
+    .receipt-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    .receipt-meta-row span {
+      color: #4a657d;
+    }
+
+    .receipt-meta-row strong {
+      color: #0f2942;
+      text-align: right;
+    }
+
+    .receipt-divider {
+      border-top: 1px dashed #c8dcef;
+      margin: 12px 0;
+    }
+
+    .receipt-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f3d6e;
+    }
+
+    .receipt-foot-note {
+      text-align: center;
+      font-size: 11px;
+      color: #7890a6;
+      margin-top: 12px;
+    }
+
+    .receipt-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .receipt-feedback {
+      font-size: 12px;
+      color: #0284c7;
+      font-weight: 600;
+      margin-top: 8px;
+      min-height: 16px;
+    }
+
+    @media print {
+  @page {
+    size: auto;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body > :not(#receiptModal) {
+    display: none !important;
+  }
+
+  #receiptModal,
+  #receiptModal.show {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #receiptModal .receipt-modal {
+    position: static !important;
+    width: 100% !important;
+    max-width: 380px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    animation: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #receiptModal .receipt-paper {
+    background: #ffffff !important;
+    border: 1px dashed #000000 !important;
+    border-radius: 6px !important;
+    padding: 12px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #receiptModal .receipt-modal-header,
+  #receiptModal .receipt-modal-actions,
+  #receiptModal .receipt-feedback {
+    display: none !important;
+  }
+}
+  </style>
 </head>
 <body>
   <div class="dashboard">
@@ -238,7 +460,12 @@
                   <td><span class="loa-code">LOA-MX-88412</span></td>
                   <td><strong>&#8369;1,450</strong></td>
                   <td><span class="status completed">LOA Approved</span></td>
-                  <td><button class="btn-billing" type="button" disabled>Verified</button></td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="btn-billing" type="button" disabled>Verified</button>
+                      <button class="btn-billing receipt-btn" type="button">Receipt</button>
+                    </div>
+                  </td>
                 </tr>
                 <tr data-status="preparing">
                   <td><span class="invoice-id">INV-2026-412</span></td>
@@ -248,7 +475,12 @@
                   <td><span class="loa-code">LOA-IC-55190</span></td>
                   <td><strong>&#8369;2,350</strong></td>
                   <td><span class="status preparing">LOA Pending</span></td>
-                  <td><button class="btn-billing approve-btn" type="button">Approve LOA</button></td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="btn-billing approve-btn" type="button">Approve LOA</button>
+                      <button class="btn-billing receipt-btn" type="button">Receipt</button>
+                    </div>
+                  </td>
                 </tr>
                 <tr data-status="completed">
                   <td><span class="invoice-id">INV-2026-413</span></td>
@@ -258,7 +490,12 @@
                   <td><span class="loa-code">GC-9041827</span></td>
                   <td><strong>&#8369;1,200</strong></td>
                   <td><span class="status completed">Paid</span></td>
-                  <td><button class="btn-billing" type="button" disabled>Settled</button></td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="btn-billing" type="button" disabled>Settled</button>
+                      <button class="btn-billing receipt-btn" type="button">Receipt</button>
+                    </div>
+                  </td>
                 </tr>
                 <tr data-status="preparing">
                   <td><span class="invoice-id">INV-2026-414</span></td>
@@ -268,7 +505,12 @@
                   <td><span class="loa-code">LOA-MC-77204</span></td>
                   <td><strong>&#8369;1,850</strong></td>
                   <td><span class="status preparing">LOA Pending</span></td>
-                  <td><button class="btn-billing approve-btn" type="button">Approve LOA</button></td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="btn-billing approve-btn" type="button">Approve LOA</button>
+                      <button class="btn-billing receipt-btn" type="button">Receipt</button>
+                    </div>
+                  </td>
                 </tr>
                 <tr data-status="pending">
                   <td><span class="invoice-id">INV-2026-415</span></td>
@@ -278,13 +520,87 @@
                   <td><span class="loa-code">WALKIN-017</span></td>
                   <td><strong>&#8369;500</strong></td>
                   <td><span class="status pending">Unpaid</span></td>
-                  <td><button class="btn-billing settle-btn" type="button">Mark Paid</button></td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="btn-billing settle-btn" type="button">Mark Paid</button>
+                      <button class="btn-billing receipt-btn" type="button">Receipt</button>
+                    </div>
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
       </main>
+    </div>
+  </div>
+
+  <!-- RECEIPT GENERATOR MODAL -->
+  <div class="receipt-modal-overlay" id="receiptModal" aria-hidden="true">
+    <div class="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+      <div class="receipt-modal-header">
+        <h3 id="receiptModalTitle">Official Receipt</h3>
+        <button class="receipt-close-btn" id="closeReceiptModalBtn" type="button" aria-label="Close receipt modal">&times;</button>
+      </div>
+
+      <div class="receipt-paper" id="receiptPaper">
+        <div class="receipt-clinic-head">
+          <strong>ClinicHub &bull; King's Clinic</strong>
+          <small>Calapan City Branch &bull; Outpatient Billing</small>
+        </div>
+
+        <div class="receipt-meta-row">
+          <span>Receipt No.</span>
+          <strong id="recNumber">OR-2026-0001</strong>
+        </div>
+        <div class="receipt-meta-row">
+          <span>Invoice No.</span>
+          <strong id="recInvoice">-</strong>
+        </div>
+        <div class="receipt-meta-row">
+          <span>Date / Time</span>
+          <strong id="recDate">-</strong>
+        </div>
+        <div class="receipt-meta-row">
+          <span>Patient Name</span>
+          <strong id="recPatient">-</strong>
+        </div>
+        <div class="receipt-meta-row">
+          <span>Service</span>
+          <strong id="recService">-</strong>
+        </div>
+        <div class="receipt-meta-row">
+          <span>Coverage / Method</span>
+          <strong id="recCoverage">-</strong>
+        </div>
+        <div class="receipt-meta-row">
+          <span>LOA / Ref #</span>
+          <strong id="recRef">-</strong>
+        </div>
+        <div class="receipt-meta-row">
+          <span>Payment Status</span>
+          <strong id="recStatus">-</strong>
+        </div>
+
+        <div class="receipt-divider"></div>
+
+        <div class="receipt-total-row">
+          <span>Total Amount</span>
+          <span id="recAmount">&#8369;0.00</span>
+        </div>
+
+        <div class="receipt-foot-note">
+          Issued by: King Arvie Binay (Clinic Administrator)
+        </div>
+      </div>
+
+      <div class="receipt-feedback" id="receiptFeedback"></div>
+
+      <div class="receipt-modal-actions">
+        <button type="button" class="btn-billing" id="copyReceiptBtn">Copy Summary</button>
+        <button type="button" class="btn-billing" id="printReceiptBtn">Print Receipt</button>
+        <button type="button" class="btn-billing" id="doneReceiptBtn">Close</button>
+      </div>
     </div>
   </div>
 
@@ -316,6 +632,26 @@
     const billingBody = document.getElementById("billingBody");
     const pendingLoaCount = document.getElementById("pendingLoaCount");
     const hmoPendingBadge = document.getElementById("hmoPendingBadge");
+
+    const receiptModal = document.getElementById("receiptModal");
+    const closeReceiptModalBtn = document.getElementById("closeReceiptModalBtn");
+    const doneReceiptBtn = document.getElementById("doneReceiptBtn");
+    const printReceiptBtn = document.getElementById("printReceiptBtn");
+    const copyReceiptBtn = document.getElementById("copyReceiptBtn");
+    const receiptFeedback = document.getElementById("receiptFeedback");
+
+    const recNumberEl = document.getElementById("recNumber");
+    const recInvoiceEl = document.getElementById("recInvoice");
+    const recDateEl = document.getElementById("recDate");
+    const recPatientEl = document.getElementById("recPatient");
+    const recServiceEl = document.getElementById("recService");
+    const recCoverageEl = document.getElementById("recCoverage");
+    const recRefEl = document.getElementById("recRef");
+    const recStatusEl = document.getElementById("recStatus");
+    const recAmountEl = document.getElementById("recAmount");
+
+    let receiptSeq = 1;
+    let currentReceiptText = "";
 
     menuToggleBtn.addEventListener("click", () => {
       if (window.innerWidth <= 768) {
@@ -365,6 +701,86 @@
       });
     }
 
+    function openReceiptForRow(row) {
+      const cells = row.querySelectorAll("td");
+      const invoice = cells[0].textContent.trim();
+      const patient = cells[1].textContent.trim();
+      const service = cells[2].textContent.trim();
+      const coverage = cells[3].textContent.trim();
+      const ref = cells[4].textContent.trim();
+      const amount = cells[5].textContent.trim();
+      const status = cells[6].textContent.trim();
+
+      const receiptNo = `OR-2026-${String(receiptSeq++).padStart(4, "0")}`;
+      const nowStr = new Date().toLocaleString("en-PH", {
+        year: "numeric",
+        month: "short",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      recNumberEl.textContent = receiptNo;
+      recInvoiceEl.textContent = invoice;
+      recDateEl.textContent = nowStr;
+      recPatientEl.textContent = patient;
+      recServiceEl.textContent = service;
+      recCoverageEl.textContent = coverage;
+      recRefEl.textContent = ref;
+      recStatusEl.textContent = status;
+      recAmountEl.textContent = amount;
+      receiptFeedback.textContent = "";
+
+      currentReceiptText = [
+        "ClinicHub - King's Clinic (Calapan City Branch)",
+        `Receipt No.: ${receiptNo}`,
+        `Invoice No.: ${invoice}`,
+        `Date/Time: ${nowStr}`,
+        `Patient: ${patient}`,
+        `Service: ${service}`,
+        `Coverage/Method: ${coverage}`,
+        `LOA/Ref #: ${ref}`,
+        `Status: ${status}`,
+        `Total Amount: ${amount}`
+      ].join("\n");
+
+      receiptModal.classList.add("show");
+      receiptModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeReceiptModal() {
+      receiptModal.classList.remove("show");
+      receiptModal.setAttribute("aria-hidden", "true");
+    }
+
+    closeReceiptModalBtn.addEventListener("click", closeReceiptModal);
+    doneReceiptBtn.addEventListener("click", closeReceiptModal);
+
+    receiptModal.addEventListener("click", (e) => {
+      if (e.target === receiptModal) {
+        closeReceiptModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && receiptModal.classList.contains("show")) {
+        closeReceiptModal();
+      }
+    });
+
+    printReceiptBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    copyReceiptBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(currentReceiptText);
+        receiptFeedback.textContent = "Receipt summary copied to clipboard.";
+      } catch {
+        receiptFeedback.textContent = "Unable to copy automatically in this browser.";
+      }
+    });
+
     billingBody.addEventListener("click", (e) => {
       const row = e.target.closest("tr");
       if (!row) return;
@@ -385,6 +801,8 @@
         e.target.textContent = "Settled";
         e.target.disabled = true;
         filterBilling();
+      } else if (e.target.classList.contains("receipt-btn")) {
+        openReceiptForRow(row);
       }
     });
 
