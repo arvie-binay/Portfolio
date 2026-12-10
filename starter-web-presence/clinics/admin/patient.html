@@ -56,7 +56,7 @@
         <div class="topbar-right">
           <div class="notification" id="notifBtn" title="Queue Alerts">
             &#128276;
-            <span class="notification-badge" id="queueBadge">3</span>
+            <span class="notification-badge" id="queueBadge">4</span>
           </div>
 
           <div class="user-dropdown">
@@ -261,7 +261,7 @@
       <h2>Sign Out</h2>
       <p>Are you sure you want to end your current clinic session?</p>
       <div class="logout-modal-actions">
-        <button class="logout-cancel" id="cancelLogout" type="button">Cancel</button>
+        <button class="logout-cancel" id="cancelLogout" type="button">Stay Signed In</button>
         <button class="logout-confirm" id="confirmLogout" type="button">Sign Out</button>
       </div>
     </div>
@@ -343,7 +343,7 @@
     });
 
     confirmLogout.addEventListener("click", () => {
-      logoutModal.classList.remove("show");
+      window.location.href = 'login.html';
     });
 
     function applyQueueFilters() {

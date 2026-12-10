@@ -12,10 +12,14 @@
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="logo">
-        <div class="logo-icon">&#129489;&#8205;&#9877;&#65039;</div>
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v20M2 12h20"/>
+          </svg>
+        </div>
         <div>
-          <h2>King's Clinic</h2>
-          <span>Calapan Branch</span>
+          <h2>ClinicHub</h2>
+          <span>Patient &amp; Operations</span>
         </div>
       </div>
 
@@ -297,7 +301,7 @@
       <h2>Sign Out</h2>
       <p>Are you sure you want to end your current clinic session?</p>
       <div class="logout-modal-actions">
-        <button class="logout-cancel" id="cancelLogout" type="button">Cancel</button>
+        <button class="logout-cancel" id="cancelLogout" type="button">Stay Signed In</button>
         <button class="logout-confirm" id="confirmLogout" type="button">Sign Out</button>
       </div>
     </div>
@@ -349,7 +353,7 @@
     });
 
     confirmLogout.addEventListener("click", () => {
-      logoutModal.classList.remove("show");
+      window.location.href ='login.html';
     });
 
     function filterReports() {

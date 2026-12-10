@@ -260,8 +260,8 @@
       <h2>Sign Out</h2>
       <p>Are you sure you want to end your current clinic administrator session?</p>
       <div class="logout-modal-actions">
-        <button class="logout-cancel" id="cancelLogout" type="button">Cancel</button>
-        <button class="logout-confirm" id="confirmLogout" type="button">Sign Out</button>
+        <button class="logout-cancel" id="cancelLogoutBtn" type="button">Stay Signed In</button>
+        <button class="logout-confirm" id="confirmLogoutBtn" type="button">Sign Out</button>
       </div>
     </div>
   </div>
@@ -274,8 +274,8 @@
     const profileDropdown = document.getElementById("profileDropdown");
     const logoutModal = document.getElementById("logoutModal");
     const openLogoutModal = document.getElementById("openLogoutModal");
-    const cancelLogout = document.getElementById("cancelLogout");
-    const confirmLogout = document.getElementById("confirmLogout");
+    const cancelLogoutBtn = document.getElementById("cancelLogoutBtn");
+    const confirmLogoutBtn = document.getElementById("confirmLogoutBtn");
     const searchInput = document.getElementById("searchInput");
     const statusFilter = document.getElementById("statusFilter");
     const appointmentsBody = document.getElementById("appointmentsBody");
@@ -304,12 +304,12 @@
       logoutModal.classList.add("show");
     });
 
-    cancelLogout.addEventListener("click", () => {
+    cancelLogoutBtn.addEventListener("click", () => {
       logoutModal.classList.remove("show");
     });
 
-    confirmLogout.addEventListener("click", () => {
-      logoutModal.classList.remove("show");
+    confirmLogoutBtn.addEventListener("click", () => {
+      window.location.href = 'login.html';
     });
 
     function filterRows() {
