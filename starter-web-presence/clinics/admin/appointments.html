@@ -558,7 +558,12 @@
       return div.innerHTML;
     }
 
-    menuToggleBtn.addEventListener("click", () => {
+    sidebar.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+
+    menuToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       if (window.innerWidth <= 768) {
         sidebar.classList.toggle("open");
       } else {
@@ -574,6 +579,9 @@
 
     document.addEventListener("click", () => {
       profileDropdown.classList.remove("show");
+      if (window.innerWidth <= 768) {
+        sidebar.classList.remove("open");
+      }
     });
 
     openLogoutModal.addEventListener("click", () => {
