@@ -393,46 +393,55 @@
         </div>
     </footer>
 
-    <!-- ============ LOGIN SELECTION MODAL ============ -->
-    <div class="login-modal" id="loginModal">
-        <div class="login-modal-content">
-            <button class="login-modal-close" id="closeLoginModal" aria-label="Close Modal">&times;</button>
+   <!-- ============ LOGIN SELECTION MODAL ============ -->
+   <div class="login-modal" id="loginModal">
+    <div class="login-modal-content">
+        <button class="login-modal-close" id="closeLoginModal" aria-label="Close Modal">&times;</button>
 
-            <div class="login-modal-header">
-                <h2>Clinic Portal Access</h2>
-                <p>Select your role to continue to your dashboard</p>
-            </div>
+        <div class="login-modal-header">
+            <h2>Clinic Portal Access</h2>
+            <p>Select your role to continue to your dashboard</p>
+        </div>
 
-            <div class="login-options">
-                <a href="admin/login.html" class="login-option">
-                    <div class="login-icon admin-icon">&#128737;</div>
-                    <div class="login-option-text">
-                        <h3>Clinic Admin</h3>
-                        <p>Manage doctors, schedules, billing &amp; clinic settings</p>
-                    </div>
-                    <span class="login-arrow">&#8594;</span>
-                </a>
+        <div class="login-options">
+            <a href="admin/login.html" class="login-option">
+                <div class="login-icon admin-icon">&#128737;</div>
+                <div class="login-option-text">
+                    <h3>Clinic Admin</h3>
+                    <p>Manage doctors, schedules, billing &amp; clinic settings</p>
+                </div>
+                <span class="login-arrow">&#8594;</span>
+            </a>
 
-                <a href="staff-login.php" class="login-option">
-                    <div class="login-icon staff-icon">&#129658;</div>
-                    <div class="login-option-text">
-                        <h3>Doctor / Nurse</h3>
-                        <p>View patient queue, medical records &amp; prescriptions</p>
-                    </div>
-                    <span class="login-arrow">&#8594;</span>
-                </a>
+            <a href="doctor/login.html" class="login-option">
+                <div class="login-icon staff-icon">&#128104;&#8205;&#9877;&#65039;</div>
+                <div class="login-option-text">
+                    <h3>Doctor Portal</h3>
+                    <p>Consultations, diagnoses, prescriptions &amp; medical records</p>
+                </div>
+                <span class="login-arrow">&#8594;</span>
+            </a>
 
-                <a href="patient-login.php" class="login-option">
-                    <div class="login-icon customer-icon">&#128100;</div>
-                    <div class="login-option-text">
-                        <h3>Patient Portal</h3>
-                        <p>Book appointments, check lab results &amp; history</p>
-                    </div>
-                    <span class="login-arrow">&#8594;</span>
-                </a>
-            </div>
+            <a href="nurse/index.html" class="login-option">
+                <div class="login-icon staff-icon">&#128105;&#8205;&#9877;&#65039;</div>
+                <div class="login-option-text">
+                    <h3>Nurse Portal</h3>
+                    <p>Patient triage, vital signs, queue &amp; treatment assistance</p>
+                </div>
+                <span class="login-arrow">&#8594;</span>
+            </a>
+
+            <a href="nurse/index.html" class="login-option">
+                <div class="login-icon customer-icon">&#128100;</div>
+                <div class="login-option-text">
+                    <h3>Patient Portal</h3>
+                    <p>Book appointments, check lab results &amp; history</p>
+                </div>
+                <span class="login-arrow">&#8594;</span>
+            </a>
         </div>
     </div>
+</div>
 
     <!-- ============ INTERACTIVITY SCRIPT ============ -->
     <script>
